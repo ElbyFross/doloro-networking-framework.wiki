@@ -1,4 +1,4 @@
-# Welcome to the Doloro Networking Framework wiki!
+# Welcome to the DNF wiki!
 
 # Getting started
 ## Import
