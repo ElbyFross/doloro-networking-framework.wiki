@@ -102,7 +102,7 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
     });
 ```
 
-* Where the `GUEST_TOKEN` is a token with a guest rights provided to a client app by the `SeesionProvider` server or other tokens provider.
+* Where the `GUEST_TOKEN` is a token with a guest rights provided to a client app by the `SessionProvider` server or other tokens provider.
 * Where the `LOGIN` and `PASSWORD` is a user's logon params.
 * Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
 * Where the `PIPE_NAME` is a name of the named pipe started on the server.
@@ -136,7 +136,7 @@ processor.TryToLogonAsync(
     PIPE_NAME);
 ```
 
-* Where the `GUEST_TOKEN` is a token with a guest rights provided to a client app by the `SeesionProvider` server or other tokens provider.
+* Where the `GUEST_TOKEN` is a token with a guest rights provided to a client app by the `SessionProvider` server or other tokens provider.
 * Where the `LOGIN` and `PASSWORD` is a user's logon params.
 * Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
 * Where the `PIPE_NAME` is a name of the named pipe started on the server.
