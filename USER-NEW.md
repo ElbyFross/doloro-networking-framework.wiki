@@ -10,7 +10,59 @@ The following example creates a new user by sanding a query to the [SessionProvi
 
 #### C#
 ```
+var query = new Query(
+    new QueryPart("token", CLIENT_TOKEN),
+    new QueryPart("guid", Guid.NewGuid().ToString()),
+
+    new QueryPart("user"),
+    new QueryPart("new"),
+
+    new QueryPart("login", login),
+    new QueryPart("password", password),
+    new QueryPart("fn", fn),
+    new QueryPart("ln", ln),
+
+    new QueryPart("os", Environment.OSVersion.VersionString),
+    new QueryPart("mac", PipesProvider.Networking.Info.MacAdsress),
+    new QueryPart("stamp", DateTime.Now.ToBinary().ToString())
+);
 ```
+
+* Where `CLIENT_TOKEN` is an unique session token provided to an app\user by the `SessionProvider` server or by some custom equivalent.
+* Where `login` and `password` fields is a logon information.
+* Where `fn` is a first name of the user and `ln` is a last name of the user.
+
+
+#### C#
+```
+// Start reciving clent line.
+UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
+
+    // Request connection to localhost server via main pipe.
+    SERVER_IP, PIPE_NAME,
+
+    query,
+
+    // Handler that would recive ther ver answer.
+    (PipesProvider.Client.TransmissionLine line, Query answer) =>
+    {
+        string firstProp = answer.First.PropertyValueString;
+        bool isFailed = firstProp.StartsWith("error", StringComparison.OrdinalIgnoreCase);
+
+        // Log error.
+        if (isFailed)
+        {
+            Console.WriteLine("Registration failed. Server answer:" + firstProp);
+            return;
+        }
+
+        // Handle the result.
+    });
+```
+
+* Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
+* Where the `PIPE_NAME` is a name of the named pipe started on the server.
+* `query` is a `Query` instance from the previous example.  
 
 # Related links
 ### Projects
