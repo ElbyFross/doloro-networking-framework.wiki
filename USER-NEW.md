@@ -76,6 +76,8 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
 
 # Related links
 ### Projects
+* [Test](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Tests/ACTests/Tests/UDO.cs). Look at the `NewUser` method.
+* [MainWindow](https://github.com/ElbyFross/datum-point/blob/master/Apps/Clients/DatumPoint/UI/Windows/MainWindow.xaml.cs) from the [Datum Point](https://github.com/ElbyFross/datum-point). Look at the `LogonScreen_RegistrationButton` method.
 ### Related pages
 * [SessionProvider server](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider )
 * [QueryContriner](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueryContriner)
