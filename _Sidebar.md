@@ -54,7 +54,6 @@
 ## Core
 * [UniformClient]()
 * [UnifromServer]()
-* [UniformQueries]()
 ##
 * [BaseServer]()
 * [RelayServer]()
@@ -63,3 +62,9 @@
 #### Base quieries
 * [GET GUEST TOKEN](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
 * [GET PUBLIC KEY](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-PUBLIC-KEY)
+
+## UniformQueries
+* [API](https://github.com/ElbyFross/doloro-networking-framework/wiki/UniformQueries-API)
+* [Query](https://github.com/ElbyFross/doloro-networking-framework/wiki/Query)
+* [QueryProcessor](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueryProcessor)
+* [IQueryHandler](https://github.com/ElbyFross/doloro-networking-framework/wiki/IQueryHandler)
