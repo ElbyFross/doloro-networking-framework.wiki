@@ -14,6 +14,7 @@
 * [SET TOKEN RIGHTS](https://github.com/ElbyFross/doloro-networking-framework/wiki/SET-TOKEN-RIGHTS)
 
 #### API
+* [Session]()
 * [Tokens](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Tokens)
 * [Validation](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Validation)
 * [Collections](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Collections)
