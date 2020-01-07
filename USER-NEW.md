@@ -6,7 +6,7 @@ An `IQueryHandler` that creates a new user.
 * Stores the profile on an **SQL** server in case if `UniformDataOperator.Sql.SqlOperatorHandler.Active` isn't null.
 
 ## Query results
-In case if registration process passed success then trying to auto-logon the new user via the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
+In case if registration process passed success then trying to auto-logon the new user via the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON).
 
 In case of fail returns an error message available by the `ANSWER.First.PropertyValueString`. Where the `ANSWER` is a `Query` received by the query handler.
 
@@ -50,7 +50,7 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
 
     query,
 
-    // Handler that recives an answer form the server.
+    // A handler that recives an answer form the server.
     (PipesProvider.Client.TransmissionLine line, Query answer) =>
     {
         // Getting the first parameter from the received query.
@@ -66,7 +66,7 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
             return;
         }
 
-        // Handle the result here.
+        // Handle the answer here.
     });
 ```
 
