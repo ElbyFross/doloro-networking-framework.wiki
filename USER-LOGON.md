@@ -30,7 +30,7 @@ For simplifying of the that process the `USER LOGON` has an implemented automati
 ```
 
 ## Query processor
-The following example shows logon process via an automatic `UniformQueries.Executable.Security.AuthQueryProcessor`.
+The following example shows logon process via an automatic `AuthQueryProcessor` from the `UniformQueries.Executable.Security` namespace.
 
 #### C#
 ```
