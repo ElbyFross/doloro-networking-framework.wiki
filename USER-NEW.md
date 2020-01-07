@@ -5,15 +5,18 @@ An `IQueryHandler` that creates a new user.
 * Stores the profile in a local file system via the `API.LocalUsers`.
 * Stores the profile on an **SQL** server in case if `UniformDataOperator.Sql.SqlOperatorHandler.Active` isn't null.
 
-# Query results
-* In case if registration process passed success then trying to auto-logon the new user via the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
-* In case of fail returns an error message available by the `ANSWER.First.PropertyValueString`. Where the `ANSWER` is a `Query` received by the query handler.
+## Query results
+In case if registration process passed success then trying to auto-logon the new user via the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
+
+In case of fail returns an error message available by the `ANSWER.First.PropertyValueString`. Where the `ANSWER` is a `Query` received by the query handler.
 
 # Example
-The following example creates a new user by sanding a query to the [SessionProvider]() server.
+The following example creates a new user by sending a query to the [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider) server.
 
 #### C#
 ```
+// Creating a query with filling all the parts 
+// required for the query processing at the server.
 var query = new Query(
     new QueryPart("token", CLIENT_TOKEN),
     new QueryPart("guid", Guid.NewGuid().ToString()),
@@ -36,7 +39,7 @@ var query = new Query(
 * Where `login` and `password` fields is a logon information.
 * Where `fn` is a first name of the user and `ln` is a last name of the user.
 
-
+Sending the built query to the server and handling an answer.
 #### C#
 ```
 // Start reciving clent line.
@@ -47,7 +50,7 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
 
     query,
 
-    // Handler that would recive ther ver answer.
+    // Handler that recives an answer form the server.
     (PipesProvider.Client.TransmissionLine line, Query answer) =>
     {
         // Getting the first parameter from the received query.
