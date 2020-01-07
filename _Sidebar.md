@@ -10,7 +10,7 @@
 * [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
 * [USER LOGOFF](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGOFF) 
 * [USER BAN](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-BAN)
-* [USER UPDATE PASSWORD](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-UPDATE-PASSWORD
+* [USER UPDATE PASSWORD](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-UPDATE-PASSWORD)
 * [SET TOKEN RIGHTS](https://github.com/ElbyFross/doloro-networking-framework/wiki/SET-TOKEN-RIGHTS)
 
 #### API
