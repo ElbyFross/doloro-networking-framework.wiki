@@ -53,6 +53,7 @@
 ## Core
 * [UniformClient]()
 * [UnifromServer]()
+* [UniformQueries]()
 ##
 * [BaseServer]()
 * [RelayServer]()
