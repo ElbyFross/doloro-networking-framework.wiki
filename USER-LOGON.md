@@ -143,8 +143,9 @@ BaseClient.routingTable.TryGetRoutingInstruction(
 if (!(instruction is AuthorizedInstruction queriesChanelInstruction))
 {
     // Logging an error message about the invalid cast.
-    Console.WriteLine("Routing instruction for LOGON query not found.\n" +
-        "Please be sure that you has AuthorizedInstruction that allow to share queries with user&logon parts");
+    Console.WriteLine("Routing instruction for the LOGON query not found.\n" +
+        "Please be sure that you has AuthorizedInstruction " +
+        "that allows to share queries with user&logon parts");
     return;
 }
 ```
@@ -168,7 +169,10 @@ queriesChanelInstruction.LogonHandler.ProcessingFinished += LogonFinishedCallbac
 Now let's add a handler that will react on the event of the logon finish.
 ```
 // A callback that will be called when the server returns an answer.
-void LogonFinishedCallback(UniformQueries.Executable.QueryProcessor _, bool result, object message)
+void LogonFinishedCallback(
+    UniformQueries.Executable.QueryProcessor _, 
+    bool result, 
+    object message)
 {
     // Unsubscribe from events.
     queriesChanelInstruction.LogonHandler.ProcessingFinished -= LogonFinishedCallback;
