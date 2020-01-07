@@ -1,15 +1,16 @@
 ## Tutorials
 * [A first app]()
 * [A custom server]()
-* [A custom transmission encryptor]()
+* [A custom transmission encryptor]()  
 
 ## Autorithy Controller
 #### Queries
-* [USER NEW]() | * [USER LOGON]()
-* [USER LOGOFF]() | * [USER BAN]()
-
-* [USER UPDATE PASSWORD]()
-* [SET TOEKN RIGHTS]()
+| | |
+| --              | --                |
+| [USER NEW]()    | [USER LOGON]()    |
+| [USER LOGON]()  | [USER LOGOFF]()   |
+| [USER BAN]()  | [USER UPDATE PASSWORD]()   |
+| [SET TOEKN RIGHTS]()  |   |
 
 #### API
 * [Tokens]()
