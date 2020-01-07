@@ -2,6 +2,7 @@
 * [A first app]()
 * [A custom server]()
 * [A custom transmission encryptor]()
+* [A query conception]()
 
 ## Autorithy Controller
 #### Queries
