@@ -16,12 +16,12 @@
 #### Data
 * [Salt container]()
 * [Config]()
+* [User]()
+* [BanInformation]()
 
 ## Servers
 * [QueriesServer]()
 * [SessionProvider]()
-* [User]()
-* [BanInformation]()
 
 ## Pipes Prpvider
 #### Networking
