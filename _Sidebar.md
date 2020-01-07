@@ -6,12 +6,12 @@
 
 ## Autorithy Controller
 #### Queries
-* [USER NEW]() 
-* [USER LOGON]()
-* [USER LOGOFF]() 
-* [USER BAN]()
-* [USER UPDATE PASSWORD]()
-* [SET TOEKN RIGHTS]()
+* [USER NEW](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-NEW) 
+* [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
+* [USER LOGOFF](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGOFF) 
+* [USER BAN](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-BAN)
+* [USER UPDATE PASSWORD](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-UPDATE-PASSWORD
+* [SET TOKEN RIGHTS](https://github.com/ElbyFross/doloro-networking-framework/wiki/SET-TOKEN-RIGHTS)
 
 #### API
 * [Tokens]()
@@ -59,5 +59,5 @@
 * [BraodcastServer]()
 
 #### Base quieries
-* [GET GUEST TOKEN]()
-* [GET PUBLIC KEY]()
+* [GET GUEST TOKEN](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
+* [GET PUBLIC KEY](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-PUBLIC-KEY)
