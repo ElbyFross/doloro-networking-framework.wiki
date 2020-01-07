@@ -27,8 +27,10 @@ Handled issues:
 The implemented `QueryProcessor` implements `AuthQueryProcessor` interface.
 
 # Examples
-## Manual
+## Manual logon
+The following example requiests an authorized token by a manual query.
 
+At first we should build a query with following params.
 #### C#
 ```
 // Create the query that would simulate logon.
@@ -45,6 +47,9 @@ var query = new Query(
     new QueryPart("mac", PipesProvider.Networking.Info.MacAdsress),
     new QueryPart("stamp", DateTime.Now.ToBinary().ToString()));
 ```
+Not we should send thq query to the server and handle an ansewer.
+
+#### C#
 ```
 // Starting a client line.
 UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
@@ -87,7 +92,7 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
 * Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
 * Where the `PIPE_NAME` is a name of the named pipe started on the server.
 
-## Query processor
+## Logon with the QueryProcessor
 The following example shows logon process via an automatic `AuthQueryProcessor` from the `UniformQueries.Executable.Security` namespace.
 
 #### C#
@@ -121,11 +126,67 @@ processor.TryToLogonAsync(
 * Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
 * Where the `PIPE_NAME` is a name of the named pipe started on the server.
 
-## AuthorizedInstruction
+## Logon via the AuthorizedInstruction
 The following code devmostrate logon process via the `AuthorizedInstruction` instance.
 
+At first we should find a suitable routing table among loaded. Fo this we will you a signature of the logon query that contains the following params: `user`, `logon`, etc. 
 #### C#
 ```
+// Detecting a routing instruction suitable for user's queries.
+BaseClient.routingTable.TryGetRoutingInstruction(
+    new UniformQueries.Query(
+        new UniformQueries.QueryPart("logon"),
+        new UniformQueries.QueryPart("user")),
+    out Instruction instruction);
+
+// Checking the type of instruction.
+if (!(instruction is AuthorizedInstruction queriesChanelInstruction))
+{
+    // Logging an error message about the invalid cast.
+    Console.WriteLine("Routing instruction for LOGON query not found.\n" +
+        "Please be sure that you has AuthorizedInstruction that allow to share queries with user&logon parts");
+    return;
+}
+```
+> Note that `logon` keyword used as a prioritized during search. Try to request more precise and rare keyword of query before other ones to prevent not necessary checks in case if part of query is equal to some other query.
+
+Now lets add logon parameters to the instruction and request logon by using them.
+```
+// Set entry data.
+queriesChanelInstruction.authLogin = LOGIN
+queriesChanelInstruction.authPassword = PASSWORD;
+
+// Request logon
+queriesChanelInstruction.TryToLogonAsync(
+   null, 
+   AuthorityController.Session.Current.TerminationTokenSource.Token);
+
+// Subscribe on the finish event to handle received data.
+queriesChanelInstruction.LogonHandler.ProcessingFinished += LogonFinishedCallback;
+```
+
+Now let's add a handler that will react on the event of the logon finish.
+```
+// A callback that will be called when the server returns an answer.
+void LogonFinishedCallback(UniformQueries.Executable.QueryProcessor _, bool result, object message)
+{
+    // Unsubscribe from events.
+    queriesChanelInstruction.LogonHandler.ProcessingFinished -= LogonFinishedCallback;
+               
+    // Clear a secret data.
+    queriesChanelInstruction.authPassword = null;
+
+    // If success logoned.
+    if (queriesChanelInstruction.IsFullAuthorized)
+    {
+        // You successfully authorized. Handle a next step here.
+    } 
+    else
+    {
+        // Handle fail here.
+    }  
+}       
+
 ```
 
 # Links
