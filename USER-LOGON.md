@@ -20,7 +20,7 @@ A logon process is a complex bunch of tasks that should be fulfilled:
 
 For simplifying of the that process the `USER LOGON` has an implemented automatic `QueryProcessor` that handles all the tasks.
 
-
+The implemented `QueryProcessor` implements `AuthQueryProcessor` interface.
 
 # Examples
 ## Manual
@@ -34,10 +34,10 @@ The following example shows logon process via an automatic `AuthQueryProcessor` 
 
 #### C#
 ```
-// Create new processor that provide logon operation.
+// Create new processor that handles logon.
 var processor = new USER_LOGON.LogonProcessor();
 
-// Sign up on a callback that will be called when logon operation will be finished.
+// Sign up on a callback that will be called when logon operation is finished.
 processor.ProcessingFinished += delegate (
     UniformQueries.Executable.QueryProcessor _,
     bool result,
@@ -49,7 +49,7 @@ processor.ProcessingFinished += delegate (
         Console.WriteLine("LOGON FAILED");
 };
 
-// Request logon.
+// Request logon via the processor.
 processor.TryToLogonAsync(
     GUEST_TOKEN
     LOGIN,
@@ -59,7 +59,7 @@ processor.TryToLogonAsync(
 ```
 
 * Where the `GUEST_TOKEN` is a token with a guest rights provided to a client app by the `SeesionProvider` server or other tokens provider.
-* Where the `LOGIN` and `PASSWORD` is a user's logon params
+* Where the `LOGIN` and `PASSWORD` is a user's logon params.
 * Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
 * Where the `PIPE_NAME` is a name of the named pipe started on the server.
 
