@@ -5,6 +5,24 @@ An `IQueryHandler` that creates a new user.
 * Stores the profile in a local file system via the `API.LocalUsers`.
 * Stores the profile on an **SQL** server in case if `UniformDataOperator.Sql.SqlOperatorHandler.Active` isn't null.
 
+## Qyery's parts
+The query must contains all the listed parameters.
+
+| Keyword | Description |
+| --- | --- |
+| user | Null |
+| new | Null |
+| login | A user's login. |
+| password | A user's password. |
+| fn | First name of an user. |
+| ln | Last name of an user. |
+| os | An operating system installed on the computer where started a client app. |
+| mac | A MAC-address of the computer where started a client app. | 
+| stamp | A time stamp when the query occurs. |
+| token | A guest token provided to a client app. |
+| guid | An unique GUID of the query. |
+
+
 ## Query results
 In case if registration process passed success then trying to auto-logon the new user via the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON).
 
