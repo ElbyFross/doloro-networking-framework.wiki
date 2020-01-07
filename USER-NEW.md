@@ -5,6 +5,10 @@ An `IQueryHandler` that creates a new user.
 * Stores the profile in a local file system via the `API.LocalUsers`.
 * Stores the profile on an **SQL** server in case if `UniformDataOperator.Sql.SqlOperatorHandler.Active` isn't null.
 
+# Query results
+* In case if registration process passed success then trying to auto-logon the new user via the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
+* In case of fail returns an error message available by the `answer.First.PropertyValueString` at the received answer `Query`.
+
 # Example
 The following example creates a new user by sanding a query to the [SessionProvider]() server.
 
