@@ -46,7 +46,10 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
     // Handler that would recive ther ver answer.
     (PipesProvider.Client.TransmissionLine line, Query answer) =>
     {
-        string firstProp = answer.First.PropertyValueString;
+        // Getting the first parameter from the received query.
+        var firstProp = answer.First.PropertyValueString;
+
+        // Checking if the answer is error.
         bool isFailed = firstProp.StartsWith("error", StringComparison.OrdinalIgnoreCase);
 
         // Log error.
@@ -56,7 +59,7 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
             return;
         }
 
-        // Handle the result.
+        // Handle the result here.
     });
 ```
 
