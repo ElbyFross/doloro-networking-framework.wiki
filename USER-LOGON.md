@@ -14,11 +14,15 @@ In case of success returns:
 In case of fail returns an error message available by the `ANSWER.First.PropertyValueString`. Where the `ANSWER` is a `Query` received by the query handler.
 
 ## Query processor
-A logon process is a complex bunch of tasks that should be fulfilled:
-* The logon session is temporary, so the user must relog after they expire token's time.
-* The logon process require sharing a banch of system params.
+A logon process is a complex bunch of tasks that should be fulfilled. For simplifying of the that process the `USER LOGON` has an implemented automatic `QueryProcessor` that handles all the tasks.
 
-For simplifying of the that process the `USER LOGON` has an implemented automatic `QueryProcessor` that handles all the tasks.
+Handled issues:
+* The logon session is temporary, the user must relog after token expire. The processor holds the data that allows t odetermain the current state.
+* The logon process require sharing a list of system params. The processor collects all required data by itself and adds it to the query.
+* The logon query demands fulfilling a lot of steps before executing besides query build. The processor manages server existence, connection, data exchange, error handling and states control.
+* The processor provides holds a data received like an answer from the server and API to handle it.
+
+
 
 The implemented `QueryProcessor` implements `AuthQueryProcessor` interface.
 
@@ -65,6 +69,9 @@ processor.TryToLogonAsync(
 
 # Links
 ### Projects
+* Manual logon at [UDO Tests](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Tests/ACTests/Tests/UDO.cs) from the [ACTests](https://github.com/ElbyFross/doloro-networking-framework/tree/master/Tests/ACTests). Look at the `UserLogon_Valid` or the `UserLogon_Invalid` methods.
+* Logon via the processor at [UDO Tests](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Tests/ACTests/Tests/QueryProcessors.cs) from the [ACTests](https://github.com/ElbyFross/doloro-networking-framework/tree/master/Tests/ACTests). Look at the `Logon` method.
+* [MainWindow](https://github.com/ElbyFross/datum-point/blob/master/Apps/Clients/DatumPoint/UI/Windows/MainWindow.xaml.cs) from the [Datum Point](https://github.com/ElbyFross/datum-point). Look at the `LogonScreen_LoginButton` method.
 ### Related pages
 * [Signing up a new user](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-NEW)
 * [Getting a guest token](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
