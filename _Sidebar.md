@@ -1,8 +1,3 @@
-## Server handlers
-* [Input trnasmission]()
-* [Output trnasmission]()
-* [Broadcasting]()
-
 ## Autorithy Controller
 #### Queries
 * [USER NEW]()
@@ -32,12 +27,17 @@
 #### Networking
 * [Routing tables]()
 * [Instructions]()
+* [QueryContriner]()
 
 #### Client
 * [API]()
+* [TransmissionLine]()
 
 #### Server
 * [API]()
+* [Client to Server transmission]()
+* [Server to Client transmission]()
+* [Broadcast transmission]()
 
 #### Security
 * [General]()
