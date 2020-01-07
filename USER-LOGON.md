@@ -31,7 +31,61 @@ The implemented `QueryProcessor` implements `AuthQueryProcessor` interface.
 
 #### C#
 ```
+// Create the query that would simulate logon.
+var query = new Query(
+    new QueryPart("token", GUIEST_TOKEN),
+    new QueryPart("guid", Guid.NewGuid().ToString()),
+
+    new QueryPart("user"),
+    new QueryPart("logon"),
+
+    new QueryPart("login", LOGIN),
+    new QueryPart("password", PASSWORD),
+    new QueryPart("os", Environment.OSVersion.VersionString),
+    new QueryPart("mac", PipesProvider.Networking.Info.MacAdsress),
+    new QueryPart("stamp", DateTime.Now.ToBinary().ToString()));
 ```
+```
+// Starting a client line.
+UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
+
+    // Defining the networking params of a server.
+    SERVER_IP, PIPE_NAME,
+
+    query,
+
+    // A handler that will receive an answer from the server.
+    (PipesProvider.Client.TransmissionLine line, Query answer) =>
+    {
+        string firstProp = answer.First.PropertyValueString;
+
+        // Is operation success?
+        if (firstProp .StartsWith("error", StringComparison.OrdinalIgnoreCase))
+        {
+            // Log about an error.
+            Console.WriteLine("Recived error:\n" + firstProp);
+        }
+        else
+        {
+            // Trying to get token from answer.
+            if (answer.TryGetParamValue("token", out QueryPart token) && 
+            !string.IsNullOrEmpty(token.PropertyValueString))
+            {
+                // Logon succeeded. Handle it here.
+            }
+            else
+            {
+                // Log about an error.
+                Console.WriteLine("Answer not contain token:\nFull answer:" + firstProp);
+            }
+        }
+    });
+```
+
+* Where the `GUEST_TOKEN` is a token with a guest rights provided to a client app by the `SeesionProvider` server or other tokens provider.
+* Where the `LOGIN` and `PASSWORD` is a user's logon params.
+* Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
+* Where the `PIPE_NAME` is a name of the named pipe started on the server.
 
 ## Query processor
 The following example shows logon process via an automatic `AuthQueryProcessor` from the `UniformQueries.Executable.Security` namespace.
@@ -67,12 +121,21 @@ processor.TryToLogonAsync(
 * Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
 * Where the `PIPE_NAME` is a name of the named pipe started on the server.
 
+## AuthorizedInstruction
+The following code devmostrate logon process via the `AuthorizedInstruction` instance.
+
+#### C#
+```
+```
+
 # Links
 ### Projects
 * Manual logon at [UDO Tests](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Tests/ACTests/Tests/UDO.cs) from the [ACTests](https://github.com/ElbyFross/doloro-networking-framework/tree/master/Tests/ACTests). Look at the `UserLogon_Valid` or the `UserLogon_Invalid` methods.
 * Logon via the processor at [UDO Tests](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Tests/ACTests/Tests/QueryProcessors.cs) from the [ACTests](https://github.com/ElbyFross/doloro-networking-framework/tree/master/Tests/ACTests). Look at the `Logon` method.
 * [MainWindow](https://github.com/ElbyFross/datum-point/blob/master/Apps/Clients/DatumPoint/UI/Windows/MainWindow.xaml.cs) from the [Datum Point](https://github.com/ElbyFross/datum-point). Look at the `LogonScreen_LoginButton` method.
+
 ### Related pages
+* [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
 * [Signing up a new user](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-NEW)
 * [Getting a guest token](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
-* [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider)
+* [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider) server
