@@ -1,5 +1,5 @@
 # Remarks
-An `IQueryHandler` that ends up the session of a token that impersonate some user. 
+An `IQueryHandler` that ends up the session of a token that impersonates some user. 
 
 * Located at the `AuthorityController.Queries` namespace into the `USER_LOGOFF` class.
 * Not finalises other tokens provided for that user that allows to logoff by a single device and left other sessions opened.
