@@ -32,8 +32,8 @@
 
 ## Pipes Prpvider
 #### Networking
-* [Routing tables]()
-* [Instructions]()
+* [Routing tables](https://github.com/ElbyFross/doloro-networking-framework/wiki/RoutingTable)
+* [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
 * [QueryContriner](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueryContriner)
 
 #### Client
