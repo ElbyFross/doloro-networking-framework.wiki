@@ -66,3 +66,6 @@ processor.TryToLogonAsync(
 # Links
 ### Projects
 ### Related pages
+* [Signing up a new user](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-NEW)
+* [Getting a guest token](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
+* [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider)
