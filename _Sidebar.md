@@ -5,10 +5,9 @@
 
 ## Autorithy Controller
 #### Queries
-* [USER NEW]()
-* [USER LOGON]()
-* [USER LOGOFF]()
-* [USER BAN]()
+* [USER NEW]() | * [USER LOGON]()
+* [USER LOGOFF]() | * [USER BAN]()
+
 * [USER UPDATE PASSWORD]()
 * [SET TOEKN RIGHTS]()
 
