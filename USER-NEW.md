@@ -7,7 +7,7 @@ An `IQueryHandler` that creates a new user.
 
 # Query results
 * In case if registration process passed success then trying to auto-logon the new user via the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
-* In case of fail returns an error message available by the `answer.First.PropertyValueString` at the received answer `Query`.
+* In case of fail returns an error message available by the `ANSWER.First.PropertyValueString`. Where the `ANSWER` is a `Query` received by the query handler.
 
 # Example
 The following example creates a new user by sanding a query to the [SessionProvider]() server.
