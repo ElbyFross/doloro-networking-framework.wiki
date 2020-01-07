@@ -21,13 +21,13 @@
 * [LocalUsers](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-LocalUsers)
 
 #### Data
-* [Salt container]()
-* [Config]()
-* [User]()
-* [BanInformation]()
+* [Salt container](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Salt-container)
+* [Config](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Config)
+* [User](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-User)
+* [BanInformation](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-BanInformation)
 
 ## Servers
-* [QueriesServer]()
+* [QueriesServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueriesServer)
 * [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider)
 
 ## Pipes Prpvider
@@ -37,11 +37,11 @@
 * [QueryContriner](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueryContriner)
 
 #### Client
-* [API]()
+* [API](https://github.com/ElbyFross/doloro-networking-framework/wiki/ClientAPI)
 * [TransmissionLine](https://github.com/ElbyFross/doloro-networking-framework/wiki/TransmissionLine)
 
 #### Server
-* [API]()
+* [API](https://github.com/ElbyFross/doloro-networking-framework/wiki/ServerAPI)
 * [Client to Server transmission]()
 * [Server to Client transmission]()
 * [Broadcast transmission]()
