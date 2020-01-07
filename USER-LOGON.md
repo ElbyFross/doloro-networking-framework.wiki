@@ -127,7 +127,9 @@ processor.TryToLogonAsync(
 * Where the `PIPE_NAME` is a name of the named pipe started on the server.
 
 ## Logon via the AuthorizedInstruction
-The following code devmostrate logon process via the `AuthorizedInstruction` instance.
+The following code demostrate logon process via the `AuthorizedInstruction` instance. 
+
+The [AuthorizedInstruction](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Addons/AuthorityController/Extensions/PipesProvider/AuthorizedInstruction.cs)s allow to handle multiple logon processes for different network session providers and hold a tokens for each into a binded instruction. It a most powerful way to manage sessions implemented by the [AuthorityController](https://github.com/ElbyFross/doloro-networking-framework/tree/master/Addons/AuthorityController) addon.
 
 At first we should find a suitable routing table among loaded. Fo this we will you a signature of the logon query that contains the following params: `user`, `logon`, etc. 
 #### C#
