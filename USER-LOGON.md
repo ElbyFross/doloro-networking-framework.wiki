@@ -2,8 +2,8 @@
 An `IQueryHandler` that logons by user's entry params.
 
 * Located at the `AuthorityController.Queries` namespace into the `USER_LOGON` class.
-* Stores the profile in a local file system via the `API.LocalUsers`.
-* Stores the profile on an **SQL** server in case if `UniformDataOperator.Sql.SqlOperatorHandler.Active` isn't null.
+* Looks for a profile in a local file system via the `API.LocalUsers`.
+* Looks for a profile on an **SQL** server in case if `UniformDataOperator.Sql.SqlOperatorHandler.Active` isn't null.
 
 ## Qyery's parts
 The query must contains all the listed parameters.
@@ -221,3 +221,4 @@ void LogonFinishedCallback(
 * [Signing up a new user](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-NEW)
 * [Getting a guest token](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
 * [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider) server
+* [Query](https://github.com/ElbyFross/doloro-networking-framework/wiki/Query)
