@@ -43,14 +43,10 @@ processor.ProcessingFinished += delegate (
     bool result,
     object message)
 {
-    // Buferize data.
-    operationResult = result;
-    recivedMessage = message as string;
-
-    Console.WriteLine("LOGON FINISHED | TOKEN:" + recivedMessage);
-
-    // Continue thread.
-    operationCompleted = true;
+    if(result)
+        Console.WriteLine("LOGON FINISHED | TOKEN:" + recivedMessage);
+    else
+        Console.WriteLine("LOGON FAILED");
 };
 
 // Request logon.
