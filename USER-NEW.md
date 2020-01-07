@@ -99,7 +99,7 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
 ### Related pages
 * [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
 * [SessionProvider server](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider)
-* [QueryContriner](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueryContriner)
+* [Query](https://github.com/ElbyFross/doloro-networking-framework/wiki/Query)
 * [TransmissionLine](https://github.com/ElbyFross/doloro-networking-framework/wiki/TransmissionLine)
 * [LocalUsers](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-LocalUsers)
 * [SqlOperatorHandler](https://github.com/ElbyFross/uniform-data-operator/wiki/SqlOperatorHandler)
