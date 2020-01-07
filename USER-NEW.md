@@ -79,7 +79,8 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
 * [UDO Tests](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Tests/ACTests/Tests/UDO.cs) from the [ACTests](https://github.com/ElbyFross/doloro-networking-framework/tree/master/Tests/ACTests). Look at the `NewUser` method.
 * [MainWindow](https://github.com/ElbyFross/datum-point/blob/master/Apps/Clients/DatumPoint/UI/Windows/MainWindow.xaml.cs) from the [Datum Point](https://github.com/ElbyFross/datum-point). Look at the `LogonScreen_RegistrationButton` method.
 ### Related pages
-* [SessionProvider server](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider )
+* [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
+* [SessionProvider server](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider)
 * [QueryContriner](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueryContriner)
 * [TransmissionLine](https://github.com/ElbyFross/doloro-networking-framework/wiki/TransmissionLine)
 * [LocalUsers](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-LocalUsers)
