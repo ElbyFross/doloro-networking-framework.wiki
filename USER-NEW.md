@@ -18,5 +18,5 @@ The following example creates a new user by sanding a query to the [SessionProvi
 * [SessionProvider server](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider )
 * [QueryContriner](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueryContriner)
 * [TransmissionLine](https://github.com/ElbyFross/doloro-networking-framework/wiki/TransmissionLine)
-* [LocalUsers](https://github.com/ElbyFross/doloro-networking-framework/wiki/LocalUsers)
+* [LocalUsers](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-LocalUsers)
 * [SqlOperatorHandler](https://github.com/ElbyFross/uniform-data-operator/wiki/SqlOperatorHandler)
