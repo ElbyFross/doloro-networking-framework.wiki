@@ -5,8 +5,12 @@
 
 ## Autorithy Controller
 #### Queries
-* [Logon]()
-* [Logoff]()
+* [USER NEW]()
+* [USER LOGON]()
+* [USER LOGOFF]()
+* [USER BAN]()
+* [USER UPDATE PASSWORD]()
+* [SET TOEKN RIGHTS]()
 
 #### API
 * [Tokens]()
@@ -21,11 +25,13 @@
 ## Servers
 * [QueriesServer]()
 * [SessionProvider]()
+* [User]()
+* [BanInformation]()
 
 ## Pipes Prpvider
 #### Networking
 * [Routing tables]()
-* [Instruction]()
+* [Instructions]()
 
 #### Client
 * [API]()
@@ -34,3 +40,14 @@
 * [API]()
 
 #### Security
+* [General]()
+* [Local Security Authority (LSA)]()
+* [Encryption]()
+
+## Core
+* [UniformClient]()
+* [UnifromServer]()
+
+#### Base quieries
+* [GET GUEST TOKEN]()
+* [GET PUBLIC KEY]()
