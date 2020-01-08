@@ -1,5 +1,18 @@
 # Remarks
 A struct that contains an instruction about target adress by relative query params.
+
+## Query pattern syntaxis
+As was noted before instruction allows to configure a handling query by a query pattern that allows to describe necessary parts of the query and its value.
+
+The following tables contains allowed query pattern formats. The `part` is a `QueryPart` key from a handling `Query`.
+
+|Sequence | Description | Example |
+|--- | ---| --- |
+| `!part` | Not allows existing of the `part` into routing a query. | `!USER` |
+| `$part` **or** `part`| The `part` is must be included into a query. | `$USER` **or** `USER` |
+| `part=value`| **NOT IMPLEMENTED YET** | `id=100`|
+
+# Overview
 ## Instruction
 
 ## PartialAuthorizedInstruction
@@ -14,7 +27,7 @@ The following example demonstrates how to create a different routes for groups o
 ## Exceptions
 The following example shows how to exclude some group of queries from the routing.
 
-## Tunel routing
+## Tunnel routing
 The following example provides a tables configured to an abstract network architecture where we have a `QueryServer` that receives all queries an then redirect in to some anonymous server.
 
 # Links
