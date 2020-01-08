@@ -47,8 +47,8 @@
 * [Broadcast transmission]()
 
 #### Security
-* [General]()
-* [Local Security Authority (LSA)]()
+* [General](https://github.com/ElbyFross/doloro-networking-framework/wiki/General-security)
+* [Local Security Authority (LSA)](https://github.com/ElbyFross/doloro-networking-framework/wiki/Local-Security-Authority)
 * [Encryption]()
 
 ## Core
