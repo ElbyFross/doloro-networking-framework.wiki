@@ -17,6 +17,27 @@ Look on the `HandlerOutputTransmisssionAsync` as on the example. [Source](https:
 # Examples
 
 ## One way query
+The following example demostrates the easy way to send a one way query (without receiving an answer from the server) with routing via a `RoutingTable` instance and login on the remote device by `LogonConfig`.
+
+#### C# 
+```
+// Short way to send one way query.
+// Opens a transmission line via the starndard DNS handler.
+OpenOutTransmissionLineViaPP(SERVER_NAME, SERVER_PIPE_NAME). 
+
+    // Adding query to line's queue.
+    EnqueueQuery(new Query(  
+        // Using a guest token from the routing instruction for authorization.   
+        new QueryPart("token", ((PartialAuthorizedInstruction)routingInstruction).GuestToken), 
+        new QueryPart("guid", "echo"),
+        new QueryPart("NONE"))).
+
+    // Connect instruction to provide auto-encryption via the RSA.
+    SetInstructionAsKey(ref routingInstruction).    
+   
+    // Request remote logon. By default LogonConfig equal Anonymous (Guest) user. 
+    TryLogonAs(routingInstruction.logonConfig); 
+```
 
 ## Duplex query
 The following example handles a query that requests a public RSA key from the server. 
@@ -51,27 +72,59 @@ void ServerAnswerHandler_RSAPublicKey(TransmissionLine tl, object message)
 }
 ```
 
-## Query insert
+## Receiving a broadcast message
+The following example demostrates a way to receive a message from a broadcast server.
 
 ## Interrupting of current query
+In that example the current active query will be interrupted manualy.
+
+## Query insert
+The following example shows how to interrupt a current query and insert some other on its place.
+
+In that example we will force handling of the `GET PUBLICKEY` query with highest priority.
+In case if some other query in processing then it will be interrupted and added to the end of queue.
+#### C#
+```
+// Create base part of query for reciving of public RSA key.
+UniformQueries.Query query = new UniformQueries.Query(
+    new UniformQueries.QueryPart("token", pai.GuestToken),
+    new UniformQueries.QueryPart("get"),
+    new UniformQueries.QueryPart("publickey"),
+    new UniformQueries.QueryPart("guid", pai.GetHashCode().ToString()));
+
+// Requests waiting for the answer 
+// before computing of the next query in queue.
+query.WaitForAnswer = true;
+
+// Getting line to prevent conflict.
+TransmissionLine line = OpenOutTransmissionLineViaPP(pai.routingIP, pai.pipeName);
+
+// Insert query to processing with termination of current query.
+line.InsertQuery(query, true);
+```
+
+Note that example enables the `WaitForAnswer` querie's flag. That flags blocks executing a next query before the end of computing of the inserted one.
 
 ## Query attemnts management
+This example shows how to manage the count of current attempts for current active query.
+
+Attempts management could be useful during development of some custom query handlers.
+#### C#
+```
+// Some transmission line.
+TransmissionLine line = ...
+
+// Some handling code here.
+
+// Operation is failed. Increments attempts count.
+line++;
+
+// Recall the query later.
+```
 
 ## Impersonation as user on a remote device
 
 ## Encryption by Instruction
-
-## Complex line
-#### C#
-```
-OpenOutTransmissionLineViaPP(SERVER_NAME, SERVER_PIPE_NAME). // Opern transmission line via starndard DNS handler.
-    EnqueueQuery(new Query(     // Adding query to line's queue.
-        new QueryPart("token", ((PartialAuthorizedInstruction)routingInstruction).GuestToken), 
-        new QueryPart("guid", "echo"),
-        new QueryPart("ECHO"))).
-    SetInstructionAsKey(ref routingInstruction).        // Connect instruction to provide auto-encryption via RSA.
-    TryLogonAs(routingInstruction.logonConfig);         // Request remote logon. By default LogonConfig equal Anonymous (Guest) user.
-```
 
 # Links
 ### Projects
