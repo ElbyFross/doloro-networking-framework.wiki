@@ -7,7 +7,7 @@ As was noted before instruction allows to configure a handling query by a query 
 The following tables contains allowed query pattern formats. The `part` is a `QueryPart` key from a handling `Query`.
 
 |Sequence | Description | Example |
-|--- | ---| --- |
+|:---: | :---: | :---: |
 | `!part` | Not allows existing of the `part` into a routing query. | `!USER` |
 | `$part` **or** `part`| The `part` is must be included into a query. | `$USER` **or** `USER` |
 | `part,part` | The `,` symbol allows add next pattern part | `user,login,password` |
