@@ -44,7 +44,8 @@ EnqueueDuplexQueryViaPP(SERVER_NAME, SERVER_PIPE_NAME,
 void ServerAnswerHandler_RSAPublicKey(TransmissionLine tl, object message)
 {
       string messageS = message as string;
-            Console.WriteLine("RSA Public Key recived:\n" + (messageS ?? "Message is null"));
+      Console.WriteLine("RSA Public Key recived:\n" +
+          (messageS ?? "Message is null"));
 
       // Handle received key here.
 }
