@@ -7,6 +7,8 @@ Provides services for automatic handling of the client tasks.
     * **In** - a transmission will receives messages from sender.
     * **Out** - a transmission will emmites messages.
 * By default all the lines opening with `LogonConfig.Anonymous` and will try to connect to a target server as a **guest user**. For impersonate some certain user you should configure the line via the `TryLogonAs` method.
+* The `pk` parameter with a client public encryption key added to the query provides to the server possibility to encrypt of an answer.
+
 
 
 ## Custom transmission handlers 
@@ -28,7 +30,7 @@ OpenOutTransmissionLineViaPP(SERVER_NAME, SERVER_PIPE_NAME).
     // Adding query to line's queue.
     EnqueueQuery(new Query(  
         // Using a guest token from the routing instruction for authorization.   
-        new QueryPart("token", ((PartialAuthorizedInstruction)routingInstruction).GuestToken), 
+        new QueryPart("token", paiInstruction.GuestToken), 
         new QueryPart("guid", "echo"),
         new QueryPart("NONE"))).
 
@@ -39,11 +41,13 @@ OpenOutTransmissionLineViaPP(SERVER_NAME, SERVER_PIPE_NAME).
     TryLogonAs(routingInstruction.logonConfig); 
 ```
 
+Where `paiInstruction` is an instance of the `PartialAuthorizedInstruction` passed logon process as a guest user.
+
 ## Duplex query
 The following example handles a query that requests a public RSA key from the server. 
-This will allow to encrypt queries and internal data before transmission in future.
 
-The `pk` parameter with a client public encryption key added to the query provides to the server possibility to encrypt of an answer.
+> Note that it's not a good case for encryption management. It's just an example. Use the features provided by the `Instuction`s and the `RoutingTable`s. That's much more easiest way.
+
 #### C#
 ```
 // Building the GET TOKEN query.
@@ -71,7 +75,11 @@ void ServerAnswerHandler(TransmissionLine tl, object message)
 ```
 
 ## Receiving a broadcast message
-The following example demostrates a way to receive a message from a broadcast server.
+The often situation when you have an broadcast server instance that sends some data to connected users. 
+
+> Example: The [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider) has a public broadcasting server `guests` pipe that gives out guest tokens.
+
+The **DNF** has implemented [BroadcastServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BroadcastServer) solution for covering such kind of tasks. The following example demostrates a way to receive a message from the broadcast server.
 
 ## Impersonation as user on a remote device
 In case if you work into the private network then more likely your server has not public LSA policy and not allows connection of not trusted users to named pipes. In that situation for connection to a such server you client app must impersonate some trusted user registered in the OS.
@@ -179,3 +187,5 @@ line++;
 * [RoutingTable](https://github.com/ElbyFross/doloro-networking-framework/wiki/RoutingTable)
 * [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
 * [General security](https://github.com/ElbyFross/doloro-networking-framework/wiki/General-security)
+* [BroadcastServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BroadcastServer)
+* [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider)
