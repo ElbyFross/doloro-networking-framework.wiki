@@ -29,4 +29,9 @@ Look on the `HandlerOutputTransmisssionAsync` as on the example. [Source](https:
 
 # Links
 ### Projects
+* [Example client](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Examples/ExampleClient/Client.cs)
+
 ### Related pages
+* [RoutingTable](https://github.com/ElbyFross/doloro-networking-framework/wiki/RoutingTable)
+* [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
+* [General security](https://github.com/ElbyFross/doloro-networking-framework/wiki/General-security)
