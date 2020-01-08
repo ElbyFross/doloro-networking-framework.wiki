@@ -30,21 +30,27 @@ Read more about **LSA** management into the [General security](https://github.co
 The following article provides that description for all implemented Instruction-like structures included to the package.
 
 ## Instruction
-The base struct that implements the common API for instruction management. Any other instruction inherits from that `Type`.
+The base struct that implements the common API for instruction management. Any other instructions inherited from that type.
+
+* Has the `AsymmetricEncryptionOperator` field with an `EncryptionOperator` that provides save exchanging of the small secure data. In common cases using for encrypting of symmetric keys into a query.
+* By default the `AsymmetricEncryptionOperator` is an instance of the `RSAEncryptionOperator`.
+* `AsymmetricEncryptionOperator` must be the same type as an operator started on the binded server.
 
 ## PartialAuthorizedInstruction
 Provides a data and an API required for connections that demand partical authorization rights (guest rights) on a server.
 
 * Implemented by the **DNFCore** lib.
 * Derived from the `Instruction`.
-* Handles `GET GUEST TOKEN` query processor for receiving the guest token required for transmission lines started with the instruction.
+* Handles `GET GUEST TOKEN` query processor for receiving the guest token required for transmission lines started with the instruction. The current state of the token session available via the `GuestTokenHandler` property.
+* Provides an API to define a chanel on the server for guest connections.
 
 ## AuthorizedInstruction
 Provides a data and an API required for connection that requires authorization as an **Authority Controller** user.
 
 * Implemented by the **Autthority Controller** addon.
 * Derived from the `PartialAuthorizedInstruction`.
-* Handles `USER LOGON` query processor for receiving the full authorized token required for transmission lines started with the instruction.
+* Handles `USER LOGON` query processor for receiving the full authorized token required for transmission lines started with the instruction. The current state of the token session available via the `LogonHandler` property.
+* Define auth params via the fields `authLogin` and `authPassword`.
 
 ## RelayInstruction
 An instruction that describes tunnel routing via servers chain.
@@ -52,32 +58,8 @@ An instruction that describes tunnel routing via servers chain.
 * Implemented by the **DNFCore** lib.
 * Derived from the `PartialAuthorizedInstruction`.
 * Has two relay behavior modes:
-   * **Duplex** - 
-   * **Broadcasting** -
-
-# Examples
-In that article we'll consider the cases of using instructions into the `RoutingTable` xml descriptors.
-
-## Filtering
-The following example demonstrates how to create a different routes for groups of queries. Theres considered an abstract situation when you have a `SessionProvider` that manages users' sessions and some different server that contains some content. 
-
-#### XML
-```
-```
-
-## Exceptions
-The following example shows how to exclude some group of queries from the routing.
-
-#### XML
-```
-```
-
-## Tunnel routing
-The following example provides a tables configured to an abstract network architecture where we have a `QueryServer` that receives all queries an then redirect in to some anonymous server.
-
-#### XML
-```
-```
+   * **Duplex** - in case if a destination server is a common one and can handles both **Input** and **Output** transmissions.
+   * **Broadcasting** - in case if a desctination server is a `BroadcaserServer`-like. (Starts broadcasting immediately after connection and drops the connection after finish of transmission.)
 
 # Links
 #### Related pages
