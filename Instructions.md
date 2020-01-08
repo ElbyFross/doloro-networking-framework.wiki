@@ -10,6 +10,7 @@ The following tables contains allowed query pattern formats. The `part` is a `Qu
 |--- | ---| --- |
 | `!part` | Not allows existing of the `part` into a routing query. | `!USER` |
 | `$part` **or** `part`| The `part` is must be included into a query. | `$USER` **or** `USER` |
+| `part,part` | The `,` symbol allows add next pattern part | `user,login,password` |
 | `part=value`| **NOT IMPLEMENTED YET** | `id=100`|
 
 # Overview
