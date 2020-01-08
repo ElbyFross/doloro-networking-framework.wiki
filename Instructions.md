@@ -1,14 +1,14 @@
 # Remarks
 A struct that contains an instruction about target adress by relative query params.
 
-## Query pattern syntaxis
+## Query patterns
 As was noted before instruction allows to configure a handling query by a query pattern that allows to describe necessary parts of the query and its value.
 
 The following tables contains allowed query pattern formats. The `part` is a `QueryPart` key from a handling `Query`.
 
 |Sequence | Description | Example |
 |--- | ---| --- |
-| `!part` | Not allows existing of the `part` into routing a query. | `!USER` |
+| `!part` | Not allows existing of the `part` into a routing query. | `!USER` |
 | `$part` **or** `part`| The `part` is must be included into a query. | `$USER` **or** `USER` |
 | `part=value`| **NOT IMPLEMENTED YET** | `id=100`|
 
