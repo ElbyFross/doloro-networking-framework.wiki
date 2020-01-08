@@ -88,24 +88,95 @@ The following example demonstrates the way to impersonate a line as an user.
 
 #### C#
 ```
+// Defining the logon parameters.
+var logonConfig = new PipesProvider.Security.LogonConfig()
+{
+    domain = "workgroup",
+    userName = "Mark",
+    password = "samplePassword"
+};
+
+// Opening a transmission line to the server.
+OpenOutTransmissionLineViaPP
+    (SERVER_NAME, SERVER_PIPE_NAME).
+
+    // Trying to login with described params.
+    TryLogonAs(logonConfig);
 ```
 
-Also note that any routing instruction has a `logonConfig` field that allow you to configure impersonation via the XML file of a routing table.
+Also note that any routing instruction has a `logonConfig` field that allows you to configure impersonation via the XML file of a routing table.
 
 The following example provides a sample routing table with the defined logon config and the code using the `RoutingTable` during a line opening.
+
 #### XML
 ```
+<?xml version="1.0"?>
+<RoutingTable xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <intructions>    
+    <Instruction xsi:type="PartialAuthorizedInstruction">
+      <title>Guest auth server</title>
+      <commentary>Authority Server that maintaining broadcast of guest tokens.</commentary>
+      <routingIP>localhost</routingIP>
+      <pipeName>QueriesChanel</pipeName>
+      <logonConfig>
+        <userName>Mark</userName>
+        <password>samplePassword</password>
+        <domain>workgroup</domain>
+      </logonConfig>
+      <queryPatterns>
+        <string />
+      </queryPatterns>
+      <encryption>true</encryption>
+      <guestChanel>guest</guestChanel>
+    </Instruction>
+  </intructions>
+</RoutingTable>
 ```
+Now placing that XML file to the `APP_FOLDER/resources/routing/` directory.
 
+> The follogin code should be placed into the class derived from the `UniformClient.BaseClient`.
 #### C#
 ```
+// Loading routing tables from the default `resources/routing/` directory.
+LoadRoutingTables();
+
+// Getting the instruction.
+var inst = routingTable.intructions[0];
+
+// Opening a transmission line to the server.
+OpenOutTransmissionLineViaPP
+    (inst.routingIP, inst.pipeName).
+    TryLogonAs(inst.logonConfig;);
 ```
 
 ## Encryption by Instruction
 Any transmission line can be encrypted for providing safety data exchange. More about encryption read at the [Encryption](https://github.com/ElbyFross/doloro-networking-framework/wiki/Encryption) article. The following example shows how to enable encryption of line by using the `RoutingTable` descriptor.
 
+To enabling an encriptoion you shuold make a few steps:
+* Set `true` to the `encruption` for at routing instruction used for the line.
+* Bind the routing instuction to the line as a key to provide an access to the `AsymmetricEncryptionOperator`.
 #### C#
 ```
+var routingInstruction = new PartialAuthorizedInstruction()
+{
+   routingIP = "localhost",
+   pipeName = "THB_QUERY_SERVER",
+   logonConfig = new LogonConfig(null, null, "WORKGROUP"),
+   title = "Query server",
+   commentary = "Server that reciving all queries from clients" + 
+                " and then forwarding them to target servers.",
+   encryption = true,
+   AsymmetricEncryptionOperator = new RSAEncryptionOperator(),
+   guestChanel = "guests"
+}
+
+OpenOutTransmissionLineViaPP(SERVER_NAME, SERVER_PIPE_NAME). 
+    EnqueueQuery(new Query(     // Adding query to line's queue.
+        new QueryPart("token", GUEST_TOKEN), // Using recent recived guest token for authorization.
+        new QueryPart("guid", "echo"),
+        new QueryPart("ECHO"))).
+    // Applying the instruction as an encryption key.
+    SetInstructionAsKey(ref routingInstruction)
 ```
 
 ## Interrupting of current query
@@ -162,7 +233,7 @@ line.InsertQuery(query, true);
 
 Note that example enables the `WaitForAnswer` querie's flag. That flags blocks executing a next query before the end of computing of the inserted one.
 
-## Query attemnts management
+## Query attempts management
 This example shows how to manage the count of current attempts for current active query.
 
 Attempts management could be useful during development of some custom query handlers.
