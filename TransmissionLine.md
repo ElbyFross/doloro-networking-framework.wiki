@@ -6,7 +6,7 @@ Provides services for automatic handling of the client tasks.
 * Has two direction options: 
     * **In** - a transmission will receives messages from sender.
     * **Out** - a transmission will emmites messages.
-*
+* By default all the lines opening with `LogonConfig.Anonymous` and will try to connect to a target server as a **guest user**. For impersonate some certain user you should configure the line via the `TryLogonAs` method.
 
 
 ## Custom transmission handlers 
@@ -57,12 +57,10 @@ Query GetPKQuery = new Query(
 // and after that will listen to its answer.
 // When answer will receive it will redirected to the callback.
 EnqueueDuplexQueryViaPP(SERVER_NAME, SERVER_PIPE_NAME, 
-    GetPKQuery, ServerAnswerHandler_RSAPublicKey).
-    // Trying to logon with the logon configs defined for the routing instuction.
-    TryLogonAs(routingInstruction.logonConfig);
+    GetPKQuery, ServerAnswerHandler)
 
 // The method used as delegate for handling of a server's answer.
-void ServerAnswerHandler_RSAPublicKey(TransmissionLine tl, object message)
+void ServerAnswerHandler(TransmissionLine tl, object message)
 {
       string messageS = message as string;
       Console.WriteLine("RSA Public Key recived:\n" +
@@ -75,8 +73,59 @@ void ServerAnswerHandler_RSAPublicKey(TransmissionLine tl, object message)
 ## Receiving a broadcast message
 The following example demostrates a way to receive a message from a broadcast server.
 
+## Impersonation as user on a remote device
+In case if you work into the private network then more likely your server has not public LSA policy and not allows connection of not trusted users to named pipes. In that situation for connection to a such server you client app must impersonate some trusted user registered in the OS.
+
+The following example demonstrates the way to impersonate a line as an user.
+
+#### C#
+```
+```
+
+Also note that any routing instruction has a `logonConfig` field that allow you to configure impersonation via the XML file of a routing table.
+
+The following example provides a sample routing table with the defined logon config and the code using the `RoutingTable` during a line opening.
+#### XML
+```
+```
+
+#### C#
+```
+```
+
+## Encryption by Instruction
+Any transmission line can be encrypted for providing safety data exchange. More about encryption read at the [Encryption](https://github.com/ElbyFross/doloro-networking-framework/wiki/Encryption) article. The following example shows how to enable encryption of line by using the `RoutingTable` descriptor.
+
+#### C#
+```
+```
+
 ## Interrupting of current query
-In that example the current active query will be interrupted manualy.
+In that example the current active query will be interrupted manualy and then added to the end of the queue.
+
+#### C#
+```
+// Starting some line.
+TransmissionLine line = ...
+
+// Enqueueing queries
+line.EnqueueQuery(query0);
+line.EnqueueQuery(query1);
+line.EnqueueQuery(query2);
+
+// Let a time to other threads.
+// The line will start processing of the `query0`.
+Thread.Sleep(5);
+
+// Getting current active query.
+var queryForDrop = line.LastQuery;
+
+// Interrupting the first one that started.
+line.Interrupted = true;
+
+// Adding the interrupted query to the end of the queue.
+line.EnqueueQuery(queryForDrop);
+```
 
 ## Query insert
 The following example shows how to interrupt a current query and insert some other on its place.
@@ -121,10 +170,6 @@ line++;
 
 // Recall the query later.
 ```
-
-## Impersonation as user on a remote device
-
-## Encryption by Instruction
 
 # Links
 ### Projects
