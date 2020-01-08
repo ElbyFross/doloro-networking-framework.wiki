@@ -172,9 +172,10 @@ var routingInstruction = new PartialAuthorizedInstruction()
 
 OpenOutTransmissionLineViaPP(SERVER_NAME, SERVER_PIPE_NAME). 
     EnqueueQuery(new Query(     // Adding query to line's queue.
-        new QueryPart("token", GUEST_TOKEN), // Using recent recived guest token for authorization.
+        new QueryPart("token", GUEST_TOKEN),
         new QueryPart("guid", "echo"),
         new QueryPart("ECHO"))).
+
     // Applying the instruction as an encryption key.
     SetInstructionAsKey(ref routingInstruction)
 ```
