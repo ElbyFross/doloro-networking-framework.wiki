@@ -3,6 +3,8 @@ An instructions using into the `RoutingTable` instances for devine routing behav
 
 * Instructions can be serialized to an XML format
 * Normaly all instructions located at the `PipesProvider.Networking.Routing` namespace.
+* In the common cases instructions is a part of the `RoutingTable` instances.
+* Instruction defines is the `TransmissionLine` would be encrypted but an `IEncryptionOperator` defined by an app.
 
 ## Query patterns
 As was noted before instruction allows to configure a handling query by a query pattern that allows to describe necessary parts of the query and its value.
@@ -25,6 +27,8 @@ The `Instruction` has implemented feature for impersonating of an app as an user
 Read more about **LSA** management into the [General security](https://github.com/ElbyFross/doloro-networking-framework/wiki/General-security) article.
 
 # Overview
+The following article provides that description for all implemented Instruction-like structures included to the package.
+
 ## Instruction
 The base struct that implements the common API for instruction management. Any other instruction inherits from that `Type`.
 
@@ -42,7 +46,6 @@ Provides a data and an API required for connection that requires authorization a
 * Derived from the `PartialAuthorizedInstruction`.
 * Handles `USER LOGON` query processor for receiving the full authorized token required for transmission lines started with the instruction.
 
-
 ## RelayInstruction
 An instruction that describes tunnel routing via servers chain.
 
@@ -53,6 +56,8 @@ An instruction that describes tunnel routing via servers chain.
    * **Broadcasting** -
 
 # Examples
+In that article we'll consider the cases of using instructions into the `RoutingTable` xml descriptors.
+
 ## Filtering
 The following example demonstrates how to create a different routes for groups of queries. Theres considered an abstract situation when you have a `SessionProvider` that manages users' sessions and some different server that contains some content. 
 
@@ -81,4 +86,3 @@ The following example provides a tables configured to an abstract network archit
 * [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
 * [GET GUEST TOKEN](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
 * [General security](https://github.com/ElbyFross/doloro-networking-framework/wiki/General-security)
-
