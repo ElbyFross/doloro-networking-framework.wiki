@@ -1,5 +1,5 @@
 ## Tutorials
-* [A first app]()
+* [A first client app]()
 * [A custom server]()
 * [A custom transmission encryptor]()
 * [A query conception]()
@@ -48,7 +48,6 @@
 
 #### Security
 * [General](https://github.com/ElbyFross/doloro-networking-framework/wiki/General-security)
-* [Local Security Authority (LSA)](https://github.com/ElbyFross/doloro-networking-framework/wiki/Local-Security-Authority)
 * [Encryption](https://github.com/ElbyFross/doloro-networking-framework/wiki/Encryption)
 
 ## Core
