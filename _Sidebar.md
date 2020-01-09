@@ -42,7 +42,7 @@
 
 #### Server
 * [API](https://github.com/ElbyFross/doloro-networking-framework/wiki/ServerAPI)
-* [Transmission controllers](ttps://github.com/ElbyFross/doloro-networking-framework/wiki/Transmission-controllers)
+* [Transmission controllers](https://github.com/ElbyFross/doloro-networking-framework/wiki/Transmission-controllers)
 
 #### Security
 * [General](https://github.com/ElbyFross/doloro-networking-framework/wiki/General-security)
