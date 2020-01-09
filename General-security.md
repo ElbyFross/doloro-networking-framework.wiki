@@ -1,5 +1,5 @@
 # Remarks
-A static class that contains an API for work with the Pipes Provider security features.
+A static class that contains an API for work with the Pipes Provider security features. 
 
 * Located at the `PipesProvider.Security` namespace.
 
@@ -9,12 +9,18 @@ A static class that contains an API for work with the Pipes Provider security fe
 + Provides high level API for configuring **pipes' security**.
 
 ## LogonConfig
-A metadata container that stores a data demands for logon process at a remote device.
+A metadata container that stores a data demands for logon process at a remote device. Used into the `TryToLogonAtRemoteDevice` handler that returns `SafeAccessTokenHandle` for an impersonated user. 
+
+Impersonation of some user (at least guest) demands for an any operation on a remote device.
+
+Look to the `ThreadLoop` method at the `TransmissionLine` as an example of the code that use impersonated token. The source is [here](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Core/PipesProvider/Client/TransmissionLine.cs).
 
 ## SecurityLevel
-An enum that defines requirements for connection establishing.
+An enum that defines requirements for connection establishing. Used by the default `ServerLoop` handlers provided by the `PipesProvider.Server.ServerAPI` to standardized way of pipes configuration.
 
-### Options
+Can be converted to a bunch of pipe's rules via the `GetRulesForLevels` method.
+
+### Options:
 * **Anonymous** (2)
    * Not demands logon.
    * Demands a Guest user on a server device.
@@ -28,13 +34,6 @@ An enum that defines requirements for connection establishing.
 * **Internal** (32)
     * A pipe will controlled only by a server application and system. Any external connection will be blocked.
 
-# Example
-
-#### C#
-```
-```
-
 # Links
-### Projects
-
 ### Related pages
+* [TransmissionLine](https://github.com/ElbyFross/doloro-networking-framework/wiki/TransmissionLine)
