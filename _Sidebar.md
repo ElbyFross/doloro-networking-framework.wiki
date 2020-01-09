@@ -34,7 +34,6 @@
 #### Networking
 * [Routing tables](https://github.com/ElbyFross/doloro-networking-framework/wiki/RoutingTable)
 * [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
-* [QueryContriner](https://github.com/ElbyFross/doloro-networking-framework/wiki/QueryContriner)
 
 #### Client
 * [API](https://github.com/ElbyFross/doloro-networking-framework/wiki/ClientAPI)
