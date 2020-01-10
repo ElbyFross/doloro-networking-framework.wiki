@@ -34,6 +34,14 @@ Can be converted to a bunch of pipe's rules via the `GetRulesForLevels` method.
 * **Internal** (32)
     * A pipe will controlled only by a server application and system. Any external connection will be blocked.
 
+## LSA modification
+By default **Local Security Authority** policy at a **WINNT** systems not allows anonymous connections to the device.
+The **DNF** implements an API that simplifies a device configuration.
+
+For defining of a **LSA** policy call the `SetLocalSecurityAuthority` method with a target parameter.
+
+> At the moment supported auto configuration only for the `SecurityLevel.Anonymous` mode.
+
 # Links
 ### Related pages
 * [TransmissionLine](https://github.com/ElbyFross/doloro-networking-framework/wiki/TransmissionLine)
