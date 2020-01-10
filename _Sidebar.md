@@ -17,7 +17,6 @@
 * [Session](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Session)
 * [Tokens](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Tokens)
 * [Validation](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Validation)
-* [Collections](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Collections)
 * [LocalUsers](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-LocalUsers)
 
 #### Data
