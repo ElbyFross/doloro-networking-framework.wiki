@@ -57,12 +57,18 @@ UniformClient.BaseClient.EnqueueDuplexQueryViaPP(
     // Handler that will recives a server's answer.
     (PipesProvider.Client.TransmissionLine line, Query answer) =>
     {
-        if(answer.First.PropertyValueString.StartsWith("error", StringComparison.OrdinalIgnoreCase))
+        string answerS = answer.First.PropertyValueString;
+        if(answerS.StartsWith("error", StringComparison.OrdinalIgnoreCase))
         {
             // An error occured.
         }
     });
 ```
+
+* Where `TOKEN` is an unique session token provided to an app\user by the `SessionProvider` server or by some custom equivalent.
+* Where the `SERVER_IP` is an ip adress or the name of the computer into a local network.
+* Where the `PIPE_NAME` is a name of the named pipe started on the server.
+* Where the `USER_ID_FOR_BAN` is an `id` or `login` of a `User` that will banned.  
 
 # Related links
 ### Projects
