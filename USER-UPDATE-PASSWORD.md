@@ -1,7 +1,7 @@
 # Remarks
 An `IQueryHandler` that updates a password fo a certain user.
 
-* Located at the `AuthorityController.Queries` namespace into the `USER)UPDATE_PASSWORD` class.
+* Located at the `AuthorityController.Queries` namespace into the `USER_UPDATE_PASSWORD` class.
 * In case if a requester is not the same user then the rank must be higher than the rank of user that will updated.
 
 By default requires following rights from a requester:
