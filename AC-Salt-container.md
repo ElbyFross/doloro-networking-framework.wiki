@@ -10,7 +10,7 @@ The container that contains a properties that will be used during generation of 
 | validationStamp | A stamp that provides confirmation that salt is valid. Computed during the key generation and contains a hashed view of a certain value. In case if during salt validation the stamp from the same value will be different the salt is invalid. |
 
 ## Password management
-The queries like `USER NEW`, `USER LOGON`, `USER UPDATE PASSWORD` use salt to get a hashed password that will be shored at serve or local file system. 
+The queries like `USER NEW`, `USER LOGON`, `USER UPDATE PASSWORD` use a salt to get a hashed password that will be stored at a server or local file system. 
 
 Be sure that the XML serialized `SaltContainer` at the server device has a reserve copy. A different salt will generate a different password summs and already created users will unable to get access to their profiles.
 
