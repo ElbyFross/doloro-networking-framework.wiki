@@ -1,5 +1,5 @@
 # Remarks
-An `IQueryHandler` that change a rights forbided to the token\user
+An `IQueryHandler` that change a rights provided to the token.
 
 * Located at the `AuthorityController.Queries` namespace into the `SET_TOKEN_RIGHTS` class.
 *A requester's rank must be higher than the rank of user that will updated.
