@@ -15,7 +15,7 @@ The queries like `USER NEW`, `USER LOGON`, `USER UPDATE PASSWORD` use a salt to 
 Be sure that the XML serialized `SaltContainer` at the server device has a reserve copy. A different salt will generate a different password summs and already created users will be unable to get access to their profiles.
 
 # Examples
-## Getting a hshed password
+## Getting a hashed password
 You can't store password in open format. Every password must be converted to the hash-sum before storing at a server to prevent data leak.
 
 The following example shows how to generate a such hash-sum by using a `SaltContainer`.
