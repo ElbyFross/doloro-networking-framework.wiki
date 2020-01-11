@@ -16,9 +16,9 @@ Be sure that the XML serialized `SaltContainer` at the server device has a reser
 
 # Examples
 ## Getting a hashed password
-You can't store password in open format. Every password must be converted to the hash-sum before storing at a server to prevent data leak.
+You can't store passwords in open format. Every password must be converted to a hash-sum before storing at a server to prevent the data leak.
 
-The following example shows how to generate a such hash-sum by using a `SaltContainer`.
+The following example shows how to generate a such hash-sum by using the `SaltContainer`.
 #### C#
 ```
 string openPassword = "SomePassword!1234";
