@@ -16,7 +16,8 @@ The following tables contains allowed query pattern formats. The `part` is a `Qu
 | `!part` | Not allows existing of the `part` into a routing query. | `!USER` |
 | `$part` **or** `part`| The `part` is must be included into a query. | `$USER` **or** `USER` |
 | `part,part` | The `,` symbol allows to add next pattern part | `USER,LOGIN,PASSWORD` |
-| `part=value`| **NOT IMPLEMENTED YET** | `ID=100`|
+| `part=value`| The value of a part must be the same as defined at an instruction. | `ID=100`|
+| `part!=value`| The value of a part must be the different to defined at an instruction. | `SERVERNAME!=queryserver`|
 
 ## Logon config
 The `Instruction` has implemented feature for impersonating of an app as an user on the defined remote device. 
