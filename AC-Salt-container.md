@@ -12,7 +12,7 @@ The container that contains a properties that will be used during generation of 
 ## Password management
 The queries like `USER NEW`, `USER LOGON`, `USER UPDATE PASSWORD` use a salt to get a hashed password that will be stored at a server or local file system. 
 
-Be sure that the XML serialized `SaltContainer` at the server device has a reserve copy. A different salt will generate a different password summs and already created users will unable to get access to their profiles.
+Be sure that the XML serialized `SaltContainer` at the server device has a reserve copy. A different salt will generate a different password summs and already created users will be unable to get access to their profiles.
 
 # Examples
 ## Getting a hshed password
