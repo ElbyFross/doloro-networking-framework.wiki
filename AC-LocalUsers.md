@@ -2,7 +2,7 @@
 An API that provides operation with authority data stored on a local machine out of `UniformDataOperator` storage.
 
 * Implements an API for users search at the local filesystem.
-* Implements an SET\UPDATE\REMOVE API for managing of local profiles.
+* Implements an **SET** \ **UPDATE** \ **REMOVE** API for managing of local profiles.
 * Manages the user loaded to the RAM.
 * Handles events invoke.
 
