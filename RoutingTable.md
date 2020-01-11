@@ -1,4 +1,5 @@
 # Remarks
+A descriptor of a network map that contains routes to some servers with defined rules when each routes should be used.
 
 ## Members
 In that article provided an explanation to the table's members those should be filled during route description process.
