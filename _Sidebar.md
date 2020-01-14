@@ -46,9 +46,8 @@
 * [Encryption](https://github.com/ElbyFross/doloro-networking-framework/wiki/Encryption)
 
 ## Core
-* [UniformClient](https://github.com/ElbyFross/doloro-networking-framework/wiki/UniformClient)
-* [UnifromServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/UnifromServer)
-##
+* [BaseClient](https://github.com/ElbyFross/doloro-networking-framework/wiki/BaseClient)
+####
 * [BaseServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BaseServer)
 * [RelayServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/RelayServer)
 * [BraodcastServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BraodcastServer)
