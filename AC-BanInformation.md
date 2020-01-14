@@ -1,5 +1,5 @@
 # Remarks
-A base user's entity implemented by the **Authority Controller** addon.
+A base ban information entity implemented by the **Authority Controller** addon.
 
 * Located at the `AuthorityController.Data.Personal` namespace.
 * Implements core data required to declare a ban for an user into the web apps ecosystem.
