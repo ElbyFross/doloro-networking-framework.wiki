@@ -2,7 +2,9 @@
 The server provided by the **DNF** as ready to use solution. The second purpose of that development is providing an example of a product developed with the framework.
 
 ## Purposes
-Handles queries of the **AuthorityController`** addod that implements a user impersonation system into the servers ecosystem. Controls users's rights and features access. Handles authority session features. 
+Handles queries of the **AuthorityController`** addod that implements a user impersonation system into the servers ecosystem. 
+* Controls users's rights and features access. 
+* Handles authority session features. 
 
 ## How it work
 The following list describes an order of actions fulfillment by the server from the start.
