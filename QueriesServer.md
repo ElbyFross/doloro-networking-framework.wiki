@@ -2,7 +2,10 @@
 The server provided by the **DNF** as ready to use solution. The second purpose of that development is providing an example of a product developed with the framework.
 
 ## Purposes
-Providing a server that will started at the machine with a guest LSA policy that will encapsulate an internal server ecosystem like: auth providers, data servers, etc. Allows to hide other servers from users to increase security. Allows to reduce `RoutingTable` defined for a client app to an instruction forwards to the single server entity.
+Providing a server that will started at the machine with a **guest LSA policy** that will encapsulate an internal servers ecosystem like: auth providers, data servers, etc. 
+
+* Allows to hide other servers from users to increase security. 
+* Allows to reduce `RoutingTable` defined for a client app to an instruction forwards to the single server entity.
 
 ## How it work
 The following list describes an order of actions fulfillment by the server from the start.
