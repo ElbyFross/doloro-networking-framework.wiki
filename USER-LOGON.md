@@ -28,6 +28,13 @@ In case of success returns:
 
 In case of fail returns an error message available by the `ANSWER.First.PropertyValueString`. Where the `ANSWER` is a `Query` received by the query handler.
 
+| Error | Message |
+| --- | --- |
+| User not found | "ERROR 404: User not found" |
+| Invalid SQL query | "ERROR SQL SERVER: `DATAILS`", where `DATAILS` is an asnwer of the SQL server. |
+| Hashed password not the same as stored | "ERROR 412: Incorrect password" | 
+| `logon` rights code banned for the user | "ERROR 412: User banned." |
+
 ## Query processor
 A logon process is a complex bunch of tasks that should be fulfilled. For simplifying of the that process the `USER LOGON` has an implemented automatic `QueryProcessor` that handles all the tasks.
 
