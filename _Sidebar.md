@@ -50,7 +50,7 @@
 ####
 * [BaseServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BaseServer)
 * [RelayServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/RelayServer)
-* [BraodcastServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BraodcastServer)
+* [BroadcastServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BroadcastServer)
 
 #### Base quieries
 * [GET GUEST TOKEN](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
