@@ -1,6 +1,7 @@
 # Remarks 
 The abstract class that implemets a client API into the **Doloro Networking Framework**.
 
+* Located at the `UniformClient` namespace.
 * All clients inherited from that class.
 * Manages clielnt's `RoutingTables`.
 * Manages receiving encryption keys for `IEncryptionProvider` defined at the tables.
