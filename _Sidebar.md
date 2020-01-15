@@ -4,14 +4,20 @@
 * [A custom transmission encryptor]()
 * [A query conception]()
 
-## Autorithy Controller
-#### Queries
+## Queries and processors
+#### Authority controller addon
 * [USER NEW](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-NEW) 
 * [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON)
 * [USER LOGOFF](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGOFF) 
 * [USER BAN](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-BAN)
 * [USER UPDATE PASSWORD](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-UPDATE-PASSWORD)
 * [SET TOKEN RIGHTS](https://github.com/ElbyFross/doloro-networking-framework/wiki/SET-TOKEN-RIGHTS)
+
+#### Core
+* [GET GUEST TOKEN](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
+* [GET PUBLIC KEY](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-PUBLIC-KEY)
+
+## Autorithy Controller
 
 #### API
 * [Session](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Session)
@@ -51,10 +57,6 @@
 * [BaseServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BaseServer)
 * [RelayServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/RelayServer)
 * [BroadcastServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BroadcastServer)
-
-#### Base quieries
-* [GET GUEST TOKEN](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-GUEST-TOKEN)
-* [GET PUBLIC KEY](https://github.com/ElbyFross/doloro-networking-framework/wiki/GET-PUBLIC-KEY)
 
 ## UniformQueries
 * [API](https://github.com/ElbyFross/doloro-networking-framework/wiki/UniformQueries-API)
