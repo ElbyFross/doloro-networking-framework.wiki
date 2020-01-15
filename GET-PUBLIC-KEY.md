@@ -19,8 +19,10 @@ Returns a metadata about established aymmetric `IEncryptionOperator`.
 
 | Paramerter | Value |
 | :---: | --- |
-| pk | `PipesProvider.Security.Encryption.EnctyptionOperatorsHandler.AsymmetricKey.SharableData` |
-| expire | `PipesProvider.Security.Encryption.EnctyptionOperatorsHandler.AsymmetricKey.ExpiryTime,ToBinary()` |
+| pk | `EnctyptionOperatorsHandler.AsymmetricKey.SharableData` |
+| expire | `EnctyptionOperatorsHandler.AsymmetricKey.ExpiryTime,ToBinary()` |
+
+> Note that all the members from the `PipesProvider.Security.Encryption` namespace.
 
 # Examples
 ## Manual request
@@ -35,7 +37,8 @@ UniformQueries.Query query = new UniformQueries.Query(
     new UniformQueries.QueryPart("publickey"),
     new UniformQueries.QueryPart("guid", PAI.GetHashCode().ToString()))
 {
-    WaitForAnswer = true // Request waitign for answer before computing of the next query in queue.
+    // Not start the next query till the answer on that.
+    WaitForAnswer = true
 };
 
 // Oppening a transmission line to the server.
