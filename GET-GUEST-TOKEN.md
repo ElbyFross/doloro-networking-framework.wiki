@@ -47,10 +47,11 @@ The following example shows hot to request a guest token by using the `PartialAu
 
 #### C#
 ```
-// Wait for token.
-if (!await PAI.TryToGetGuestTokenAsync(CANCELATION_TOKEN))
+// Request a token.
+while (!await PAI.TryToGetGuestTokenAsync(CANCELATION_TOKEN))
 {
-    return false;
+    // Await 5s if failed and retry.
+    await Task.Delay(5000, CANCELATION_TOKEN);
 }
 ```
 
@@ -58,3 +59,13 @@ if (!await PAI.TryToGetGuestTokenAsync(CANCELATION_TOKEN))
 * Where the `CANCELATION_TOKEN` is a token that would be used to stop the async operation.
 
 ## Via the `AuthorizedInstruction`
+In case if you use a full authorized routing instructions implemented by the `AuthorizedInstruction` then you no need to care about requesting a guest token. 
+
+The `TryToLogon` handler requests and waits for the token by itself.
+
+But in case if you still have no a params to logon but already require the token the just use an previous example. The `AuthorizedInstruction` derived from the `PartialAuthorizedInstruction` so it has the same API.
+
+# Links
+### Related pages
+* [RoutingTable](https://github.com/ElbyFross/doloro-networking-framework/wiki/RoutingTable)
+* [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
