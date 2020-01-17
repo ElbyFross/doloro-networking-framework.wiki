@@ -36,3 +36,4 @@ QueryPart[] parts = UniformQueries.API.DetectQueryParts(STRING_QUERY);
 # Links
 ### Related pages
 * [Query](https://github.com/ElbyFross/doloro-networking-framework/wiki/Query)
+* [IQueryHandler](https://github.com/ElbyFross/doloro-networking-framework/wiki/IQueryHandler)
