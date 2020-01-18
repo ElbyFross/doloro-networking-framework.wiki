@@ -1,8 +1,7 @@
 ## Tutorials
-* [A first client app]()
-* [A custom server]()
-* [A custom transmission encryptor]()
-* [A query conception]()
+* [First client app](https://github.com/ElbyFross/doloro-networking-framework/wiki/First-client-app)
+* [First server app](https://github.com/ElbyFross/doloro-networking-framework/wiki/First-server-app)
+* [Custom transmission encryptor](https://github.com/ElbyFross/doloro-networking-framework/wiki/Custom-transmission-encryptor)
 
 ## Queries and processors
 #### Authority controller addon
