@@ -78,6 +78,270 @@ public static SampleClient Active
 /// Bufer that contains reference to current active client.
 protected static SampleClient active;
 ```
+## Stage 3: Logon handler
+#### C#
+```
+#region Logon screen callbacks
+/// <summary>
+/// Handle logon process.
+/// </summary>
+/// <param name="sender"></param>
+private async void LogonScreen_LoginButton(object sender, RoutedEventArgs e)
+{
+    // Lock screen until lockon confiramtion. 
+    overlay.Lock("Authorization", main);//, controlPanel, canvas, logonScreen);
+
+    // Detecting routing instruction suitable for user's queries.
+    BaseClient.routingTable.TryGetRoutingInstruction(
+        new UniformQueries.Query(
+            new UniformQueries.QueryPart("logon"),
+            new UniformQueries.QueryPart("user"),
+            new UniformQueries.QueryPart("token"),
+            new UniformQueries.QueryPart("guid")),
+        out Instruction instruction);
+    if (!(instruction is AuthorizedInstruction queriesChanelInstruction))
+    {
+        // Enable routing error message.
+        MessageBox.Show("Routing instruction for the LOGON query not found.\n" +
+            "Please be sure that you has AuthorizedInstruction " +
+            "that allows to share queries with user&logon parts");
+        return;
+    }
+
+    // Set entry data.
+    queriesChanelInstruction.authLogin = (string)logonScreen.logonPanel.Login.Clone();
+    queriesChanelInstruction.authPassword = logonScreen.logonPanel.Password;
+
+    // Request logon
+    queriesChanelInstruction.TryToLogonAsync(null, AuthorityController.Session.Current.TerminationTokenSource.Token);
+    queriesChanelInstruction.LogonHandler.ProcessingFinished += LogonFinishedCallback;
+
+    bool answerReceived = false;
+    bool logonResult = false;
+    object sharedMessage = null;
+
+    // A callback that will be called when the server returns an answer.
+    void LogonFinishedCallback(UniformQueries.Executable.QueryProcessor _, bool result, object message)
+    {
+        // Unsubscribe from events.
+        queriesChanelInstruction.LogonHandler.ProcessingFinished -= LogonFinishedCallback;
+
+        // Buferize result.
+        logonResult = result;
+        sharedMessage = message;
+
+        // Unlocking thread.
+        answerReceived = true;
+
+    }
+
+    // Waiting for a result for the async task.
+    while (!answerReceived)
+    {
+        await Task.Delay(5);
+        //System.Threading.Thread.Sleep(5);
+    }
+
+           
+    // Clear data.
+    //queriesChanelInstruction.authLogin = null;
+    queriesChanelInstruction.authPassword = null;
+            
+    // Unlock overlay. Drop if operation was canceled
+    try { overlay.Unlock(); } catch { return; }
+
+    // Wait till end of blue animation.
+    await Task.Delay(overlay.lockAnimationDuration.Add(overlay.lockAnimationDuration));
+
+    // If success logoned.
+    if (queriesChanelInstruction.IsFullAuthorized)
+    {
+        await DisableLogonScreenAsync();
+
+        // Impersionate like authorized user.
+        await ImpersonateUserAsync(queriesChanelInstruction.authLogin, queriesChanelInstruction);
+    }
+    else
+    {
+        // Drop auth data.
+        logonScreen.logonPanel.Password = "";
+    }            
+
+    // Operate shared message if exist.
+    if (sharedMessage != null)
+    {
+        #region Try to convert message to string
+        string stringMessage = null;
+        if (sharedMessage is UniformQueries.QueryPart messageQP)
+        {
+            stringMessage = messageQP.PropertyValueString;
+        }
+        else if(sharedMessage is string messageS)
+        {
+            stringMessage = messageS;
+        }
+        #endregion
+
+        #region Log message
+        if (!string.IsNullOrEmpty(stringMessage))
+        {
+            // If received error.
+            if (stringMessage.StartsWith("error", StringComparison.OrdinalIgnoreCase))
+            {
+                int messageStartIndex = stringMessage.IndexOf(':');
+                if (messageStartIndex != -1 && stringMessage.Length > messageStartIndex + 1)
+                {
+                    logonScreen.logonPanel.ErrorMessage = stringMessage.Substring(messageStartIndex + 1).Trim();
+                }
+                else
+                {
+                    logonScreen.logonPanel.ErrorMessage = stringMessage;
+                }
+            }
+        }
+```
+```
+    } // Message handling close.
+} // Method close.
+```
+## Stage 4: Registration handler
+
+```
+/// Handle registration process.
+private async void RegistationHandler()
+{
+   // PREVALIDATE data here...
+```
+Looking for sutable routing instruction among loaded routed tables.
+```
+    // Detecting routing instruction suitable for user's queries.
+    BaseClient.routingTable.TryGetRoutingInstruction(
+        new UniformQueries.Query(
+            new UniformQueries.QueryPart("new"),
+            new UniformQueries.QueryPart("user"),
+            new UniformQueries.QueryPart("token"),
+            new UniformQueries.QueryPart("guid")),
+        out Instruction instruction);
+    if (!(instruction is AuthorizedInstruction queriesChanelInstruction))
+    {
+        // Enable routing error message.
+        MessageBox.Show("Routing instruction for LOGON query not found.\n" +
+            "Please be sure that you has PartialAuthorizedInstruction that allow to share queries with user&logon parts");
+        return;
+    }
+```
+```
+    // Updating relevant data.
+    queriesChanelInstruction.authLogin = (string)logonScreen.registrationPanel.Login.Clone();
+
+    // Check if instruction is has authorized guest token.
+    if (!queriesChanelInstruction.IsPartialAuthorized)
+    {
+        // Try to logon.
+        if (await queriesChanelInstruction.TryToGetGuestTokenAsync(
+            AuthorityController.Session.Current.TerminationTokenSource.Token))
+        {
+            await SendRegistrationCallback();
+        }
+    }
+    else
+    {
+        await SendRegistrationCallback();
+    }
+```
+```
+    #region Send registration query
+    // Method that build and send query with registration data to server.
+    async Task SendRegistrationCallback()
+    {
+        // bufer that would contain received answer from server.
+        UniformQueries.Query receivedAnswer = null;
+
+        try
+        {
+            // Send query to server.
+            BaseClient.EnqueueDuplexQueryViaPP(
+                queriesChanelInstruction.routingIP,
+                queriesChanelInstruction.pipeName,
+                new UniformQueries.Query(
+                    // Enable encryption
+                    new UniformQueries.Query.EncryptionInfo(),
+
+                    // Add query stamp.
+                    new UniformQueries.QueryPart("token", queriesChanelInstruction.GuestToken),
+                    new UniformQueries.QueryPart("guid", "logScr_RegReq"),
+
+                    // Add core data.
+                    new UniformQueries.QueryPart("new"),
+                    new UniformQueries.QueryPart("user"),
+                    new UniformQueries.QueryPart("login", logonScreen.registrationPanel.Login),
+                    new UniformQueries.QueryPart("password", logonScreen.registrationPanel.Password),
+
+                    // Add personal info.
+                    new UniformQueries.QueryPart("fn", logonScreen.registrationPanel.FirstName),
+                    new UniformQueries.QueryPart("ln", logonScreen.registrationPanel.LastName),
+
+                    // Add device stamp.
+                    new UniformQueries.QueryPart("os", Environment.OSVersion.VersionString),
+                    new UniformQueries.QueryPart("mac", PipesProvider.Networking.Info.MacAdsress),
+                    new UniformQueries.QueryPart("stamp", DateTime.Now.ToBinary().ToString())
+                ),
+                delegate (TransmissionLine line, UniformQueries.Query answer)
+                {
+                    receivedAnswer = answer;
+                });
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message);
+        }
+```
+Waiting till a server answer
+```
+        // Waiting for server answer.
+        while (receivedAnswer == null)
+        {
+            await Task.Delay(5);
+        }
+```
+Handling an answer.
+```
+        #region Log error
+        // Check if error received.
+        string errorMessage = null;
+        try { errorMessage = receivedAnswer.First.PropertyValueString; } catch { }
+
+        // If received error.
+        if (errorMessage != null &&
+            errorMessage.StartsWith("error", StringComparison.OrdinalIgnoreCase))
+        {
+            int messageStartIndex = errorMessage.IndexOf(':');
+            if (messageStartIndex != -1 && errorMessage.Length > messageStartIndex + 1)
+            {
+                logonScreen.registrationPanel.ErrorMessage = errorMessage.Substring(messageStartIndex + 1);
+            }
+            else
+            {
+                logonScreen.registrationPanel.ErrorMessage = errorMessage;
+            }
+        }
+        #endregion
+        else
+        {
+            // Disable logon screen.
+            await DisableLogonScreenAsync();
+
+            // Applying received auth info like the target.
+            queriesChanelInstruction.LogonHandler.ServerAnswer = receivedAnswer;
+
+            // Impersionate like authorized user.
+            await ImpersonateUserAsync(queriesChanelInstruction.authLogin, queriesChanelInstruction);
+        }
+```
+```
+    } // Task close.
+} // Method close.
+```
 
 # Links
 ### Project
