@@ -321,6 +321,47 @@ Check if the authorization passed success.
     }
 ```
 
+## Stage 5: Binding to the abstract UI module
+The following code considering UI module of the app like a based on some abstract framework.
+> You can look at real client app form the [Datum Point](https://github.com/ElbyFross/datum-point) project. It based at the **WPF**, [WPFH](https://github.com/ElbyFross/wpf-handler) and [DNF](https://github.com/ElbyFross/doloro-networking-framework) framworks. The client part available by this [link](https://github.com/ElbyFross/datum-point/tree/master/Apps/Clients/DatumPoint).
+
+#### C# `ClientUIModule`
+```
+public class UIHandler : SomeUIFramwork
+{
+    // Fields binded to a logon form UI.
+    public string logonPanel_login;
+    public string logonPanel_password;
+    
+    // Fields binded to the registration form UI.
+    public string registrationPanel_login;
+    public string registrationPanel_password;
+    public string registrationPanel_firstName;
+    public string registrationPanel_lastName;
+ 
+    // Handler that been called when login button clicked.
+    public void OnLoginButtonClick()
+    {
+       // Sending the request via the client
+       ExampleClient.Active.LogonHandler(
+          logonPanel_login,
+          logonPanel_password);
+    }
+
+    // Handler that been called when registration form
+    // confirmation button will clicked.
+    public void OnRegButtonClieck()
+    {
+       // Sending the request via the client
+       ExampleClient.Active.LogonHandler(
+          registrationPanel_login,
+          registrationPanel_password,
+          registrationPanel_firstName,
+          registrationPanel_lastName);
+    }
+}
+```
+
 # Summary
 ### Implemented API:
 
