@@ -66,10 +66,12 @@ public static SampleClient Active
             active = new SampleClient();
                     
             // Loading assemblies from a plugins' direcroty.
-            AssembliesHandler.LoadAssemblies(AppDomain.CurrentDomain.BaseDirectory + "plugins\\");
+            AssembliesHandler.LoadAssemblies(
+                AppDomain.CurrentDomain.BaseDirectory + "plugins\\");
 
             // Loading roting tables to define network map.
-            LoadRoutingTables(AppDomain.CurrentDomain.BaseDirectory + "plugins\\");
+            LoadRoutingTables(
+                AppDomain.CurrentDomain.BaseDirectory + "plugins\\");
         }
         return active;
     }
@@ -125,8 +127,8 @@ More about
     }
 ```
 
-// Check if instuction has a guest token. 
-// Request new in other case and wait till answer.
+Check if instuction has a guest token. 
+Request new in other case and wait till answer.
 ```
     // Check if instruction is has authorized guest token.
     if (!queriesChanelInstruction.IsPartialAuthorized)
@@ -220,18 +222,15 @@ A first parameter shared via the query you can get using the `First.PropertyValu
 ```
 
 ## Stage 4: Logon handler
+The following code provides a simple methods for handliung logon process.
+
 #### C#
 ```
-#region Logon screen callbacks
-/// <summary>
 /// Handle logon process.
-/// </summary>
-/// <param name="sender"></param>
-private async void LogonScreen_LoginButton(object sender, RoutedEventArgs e)
+private async void LogonHandler(
+    string LOGIN, 
+    string PASSWORD)
 {
-    // Lock screen until lockon confiramtion. 
-    overlay.Lock("Authorization", main);//, controlPanel, canvas, logonScreen);
-
     // Detecting routing instruction suitable for user's queries.
     BaseClient.routingTable.TryGetRoutingInstruction(
         new Query(
@@ -240,6 +239,7 @@ private async void LogonScreen_LoginButton(object sender, RoutedEventArgs e)
             new QueryPart("token"),
             new QueryPart("guid")),
         out Instruction instruction);
+
     if (!(instruction is AuthorizedInstruction queriesChanelInstruction))
     {
         // Enable routing error message.
@@ -248,19 +248,23 @@ private async void LogonScreen_LoginButton(object sender, RoutedEventArgs e)
             "that allows to share queries with user&logon parts");
         return;
     }
-
+```
+```
     // Set entry data.
     queriesChanelInstruction.authLogin = (string)logonScreen.logonPanel.Login.Clone();
     queriesChanelInstruction.authPassword = logonScreen.logonPanel.Password;
-
+```
+```
     // Request logon
     queriesChanelInstruction.TryToLogonAsync(null, AuthorityController.Session.Current.TerminationTokenSource.Token);
     queriesChanelInstruction.LogonHandler.ProcessingFinished += LogonFinishedCallback;
-
+```
+```
     bool answerReceived = false;
     bool logonResult = false;
     object sharedMessage = null;
-
+```
+```
     // A callback that will be called when the server returns an answer.
     void LogonFinishedCallback(Executable.QueryProcessor _, bool result, object message)
     {
@@ -275,39 +279,32 @@ private async void LogonScreen_LoginButton(object sender, RoutedEventArgs e)
         answerReceived = true;
 
     }
+```
 
+```
     // Waiting for a result for the async task.
     while (!answerReceived)
     {
         await Task.Delay(5);
         //System.Threading.Thread.Sleep(5);
     }
+```
 
-           
+```           
     // Clear data.
-    //queriesChanelInstruction.authLogin = null;
     queriesChanelInstruction.authPassword = null;
-            
-    // Unlock overlay. Drop if operation was canceled
-    try { overlay.Unlock(); } catch { return; }
+```
 
-    // Wait till end of blue animation.
-    await Task.Delay(overlay.lockAnimationDuration.Add(overlay.lockAnimationDuration));
+```
 
-    // If success logoned.
     if (queriesChanelInstruction.IsFullAuthorized)
     {
-        await DisableLogonScreenAsync();
-
-        // Impersionate like authorized user.
-        await ImpersonateUserAsync(queriesChanelInstruction.authLogin, queriesChanelInstruction);
     }
     else
     {
-        // Drop auth data.
-        logonScreen.logonPanel.Password = "";
-    }            
-
+    }
+```
+```          
     // Operate shared message if exist.
     if (sharedMessage != null)
     {
