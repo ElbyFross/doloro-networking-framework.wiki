@@ -8,5 +8,9 @@ Purposes of a server app can be different and not set in stone. The **DNF** prov
 # API overview
 
 # Examples
-
+The **DNF** implements the several in-box servers:
+* [QueriesServer](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Examples/Servers/QueriesServer/Server.cs) - the server that handles queries defined using the [IQueryHandler](https://github.com/ElbyFross/doloro-networking-framework/wiki/IQueryHandler).
+* [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Examples/Servers/SessionProvider/Server.cs) - the server from the **AuthorityController** addon that handles users' authority session.
+* [RelayServer](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Core/DNFCore/UniformServer/Providers/Standard/RelayServer.cs) - server that relais transmission between client and other server.
+* [BroadcastServer](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Core/DNFCore/UniformServer/Providers/Standard/BroadcastingServer.cs) - the server that broadcast some message to an every connected client.
 # Links
