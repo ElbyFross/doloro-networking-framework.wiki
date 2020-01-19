@@ -96,6 +96,9 @@ private async void RegistationHandler(
    string LAST_NAME)
 {
    // PREVALIDATE data here...
+
+    // Following code is here.
+}
 ```
 Looking for suitable routing instruction among loaded routed tables.
 Drops executing in case if routing instruction suitable for the query pattern not found.
@@ -216,9 +219,6 @@ A first parameter shared via the query you can get using the `First.PropertyValu
         }
     }
 ```
-```
-} // Method close.
-```
 
 ## Stage 4: Logon handler
 The following code provides a simple methods for handliung logon process.
@@ -232,6 +232,8 @@ private async void LogonHandler(
     string LOGIN, 
     string PASSWORD)
 {
+    // Next code is here.
+} 
 ```
 Looking for suitable routing instruction among loaded routed tables.
 Drops executing in case if routing instruction suitable for the query pattern not found.
@@ -317,9 +319,21 @@ Check if the authorization passed success.
         // handler error message from the `stringMessage` field.
     }
 ```
-```
-} // Method close.
-```
+
+## Stage 4.5: Summary of 1-3 stages
+### Implemented API:
+
+| Method | Description |
+| :---: | --- |
+| `RegistationHandler` | Request creating of a new usere at authority server. * |
+| `LogonHandler` | Logon as existed user. * |
+| `SampleClient.Active` | Returns instiniated client copy. Create new one in case if not existed. |
+
+Member market with a `*` focused to the [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider) or similar server based on features implemented by the **AuthorityConctoller** addon.
+
+### Implemented automated actions:
+- The client loading assemblies from the `APP FOLDER/plugins/` directory.
+- The client loading routing tables from the `APP FOLDER/plugins/` and `APP FOLDER/resources/routing/` directories.
 
 # Links
 ### Project
