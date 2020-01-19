@@ -5,7 +5,7 @@ The following article contains the key points that you should know for understan
 * A single app can has a several client instances in case if you need.
 
 # Development
-In that article we will create a first client and integrate it to the some abstract UI app.
+In that article we will create a first client with support of an authentication system provided by the **AuthorityController** addon and integration of it to a some abstract UI app.
 
 ### Tasks 
 * The app must be able to register new users at a `AuthorityProvider` server via provided network configs.
