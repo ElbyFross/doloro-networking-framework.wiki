@@ -291,7 +291,6 @@ Define a  callback that will be called when the server returns an answer.
 
         // Unlocking thread.
         answerReceived = true;
-
     }
 ```
 
@@ -317,7 +316,7 @@ Check if the authorization passed success.
     }
     else
     {
-        // handler error message from the `stringMessage` field.
+        // Handle an error message from the `stringMessage` field.
     }
 ```
 
