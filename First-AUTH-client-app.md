@@ -340,24 +340,31 @@ public class UIHandler : SomeUIFramwork
     public string registrationPanel_lastName;
  
     // Handler that been called when login button clicked.
-    public void OnLoginButtonClick()
+    public async void OnLoginButtonClickAsync()
     {
-       // Sending the request via the client
-       ExampleClient.Active.LogonHandler(
-          logonPanel_login,
-          logonPanel_password);
+        // Sending the request via the client
+        await ExampleClient.Active.LogonHandler(
+           logonPanel_login,
+           logonPanel_password);
+        
+        // Handle post-logon tasks here. 
     }
 
     // Handler that been called when registration form
     // confirmation button will clicked.
-    public void OnRegButtonClieck()
+    public async void OnRegButtonClickAsync()
     {
-       // Sending the request via the client
-       ExampleClient.Active.LogonHandler(
-          registrationPanel_login,
-          registrationPanel_password,
-          registrationPanel_firstName,
-          registrationPanel_lastName);
+        // Sending the request via the client
+        await ExampleClient.Active.LogonHandler(
+           registrationPanel_login,
+           registrationPanel_password,
+           registrationPanel_firstName,
+           registrationPanel_lastName);
+
+        // Handle post-registration tasks here.
+
+        // Note that in case of success used routed 
+        // instruction already loged on as the user.
     }
 }
 ```
