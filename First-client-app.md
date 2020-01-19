@@ -35,8 +35,6 @@ A **DNF** package includes an example client project that considering a differen
 [Source code](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Examples/ExampleClient/Client.cs)
 
 # Links
-### Projects
-* [ExampleClient](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Examples/ExampleClient/Client.cs)
-
 ### See also
 * [First AUTH client](https://github.com/ElbyFross/doloro-networking-framework/wiki/First-AUTH-client-app) based on the **AuthorityController** addon
+* [First server app](https://github.com/ElbyFross/doloro-networking-framework/wiki/First-server-app)
