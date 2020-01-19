@@ -36,6 +36,7 @@ using System;
 using System.Globalization;
 using PipesProvider.Networking.Routing;
 using UniformDataOperator.AssembliesManagement;
+using UniformQueries;
 
 namespace ExampleSolution
 {
@@ -93,11 +94,11 @@ private async void LogonScreen_LoginButton(object sender, RoutedEventArgs e)
 
     // Detecting routing instruction suitable for user's queries.
     BaseClient.routingTable.TryGetRoutingInstruction(
-        new UniformQueries.Query(
-            new UniformQueries.QueryPart("logon"),
-            new UniformQueries.QueryPart("user"),
-            new UniformQueries.QueryPart("token"),
-            new UniformQueries.QueryPart("guid")),
+        new Query(
+            new QueryPart("logon"),
+            new QueryPart("user"),
+            new QueryPart("token"),
+            new QueryPart("guid")),
         out Instruction instruction);
     if (!(instruction is AuthorizedInstruction queriesChanelInstruction))
     {
@@ -121,7 +122,7 @@ private async void LogonScreen_LoginButton(object sender, RoutedEventArgs e)
     object sharedMessage = null;
 
     // A callback that will be called when the server returns an answer.
-    void LogonFinishedCallback(UniformQueries.Executable.QueryProcessor _, bool result, object message)
+    void LogonFinishedCallback(Executable.QueryProcessor _, bool result, object message)
     {
         // Unsubscribe from events.
         queriesChanelInstruction.LogonHandler.ProcessingFinished -= LogonFinishedCallback;
@@ -205,23 +206,29 @@ private async void LogonScreen_LoginButton(object sender, RoutedEventArgs e)
 } // Method close.
 ```
 ## Stage 4: Registration handler
-
+The following code provides a handler for registration query suitable for an our app. More complex apps could have more steps based on in-app events, etc.
 ```
 /// Handle registration process.
-private async void RegistationHandler()
+private async void RegistationHandler(
+   string LOGIN,
+   string PASSWORD,
+   string FIRST_NAME
+   string LAST_NAME)
 {
    // PREVALIDATE data here...
 ```
 Looking for sutable routing instruction among loaded routed tables.
+Drops executing in case if routing instruction suitable for the query pattern not found.
 ```
     // Detecting routing instruction suitable for user's queries.
     BaseClient.routingTable.TryGetRoutingInstruction(
-        new UniformQueries.Query(
-            new UniformQueries.QueryPart("new"),
-            new UniformQueries.QueryPart("user"),
-            new UniformQueries.QueryPart("token"),
-            new UniformQueries.QueryPart("guid")),
+        new Query(
+            new QueryPart("new"),
+            new QueryPart("user"),
+            new QueryPart("token"),
+            new QueryPart("guid")),
         out Instruction instruction);
+    // Checks if an instruction is found.
     if (!(instruction is AuthorizedInstruction queriesChanelInstruction))
     {
         // Enable routing error message.
@@ -230,116 +237,98 @@ Looking for sutable routing instruction among loaded routed tables.
         return;
     }
 ```
-```
-    // Updating relevant data.
-    queriesChanelInstruction.authLogin = (string)logonScreen.registrationPanel.Login.Clone();
 
+// Check if instuction has a guest token. 
+// Request new in other case and wait till answer.
+```
     // Check if instruction is has authorized guest token.
     if (!queriesChanelInstruction.IsPartialAuthorized)
     {
         // Try to logon.
-        if (await queriesChanelInstruction.TryToGetGuestTokenAsync(
+        if (!await queriesChanelInstruction.TryToGetGuestTokenAsync(
             AuthorityController.Session.Current.TerminationTokenSource.Token))
         {
-            await SendRegistrationCallback();
+            MessageBox.Show("FAILED");
+            return;
         }
     }
-    else
+```
+Building the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON) query.
+
+> `LOGIN`, `PASSWORD`, `FIRST_NAME`, `LAST_NAME` is a user's params shared to the handler.
+
+```
+    var query = new Query(
+       // Enable encryption
+       new Query.EncryptionInfo(),
+
+       // Add query stamp.
+       new QueryPart("token", queriesChanelInstruction.GuestToken),
+       new QueryPart("guid", "logScr_RegReq"),
+
+       // Add core data.
+       new QueryPart("new"),
+       new QueryPart("user"),
+       new QueryPart("login", LOGIN),
+       new QueryPart("password", PASSWORD),
+
+       // Add personal info.
+       new QueryPart("fn", FIRST_NAME),
+       new QueryPart("ln", LAST_NAME),
+
+       // Add device stamp.
+       new QueryPart("os", Environment.OSVersion.VersionString),
+       new QueryPart("mac", PipesProvider.Networking.Info.MacAdsress),
+       new QueryPart("stamp", DateTime.Now.ToBinary().ToString());
+```
+
+Sending the query to the server as duplex query via the `BaseClient.EnqueueDuplexQueryViaPP` API method.
+This methods 
+```
+   // Bufer that will contains a received answer from a server.
+   UniformQueries.Query receivedAnswer = null;
+
+   // Send a query to server.
+   BaseClient.EnqueueDuplexQueryViaPP(
+       queriesChanelInstruction.routingIP,
+       queriesChanelInstruction.pipeName,
+       query),
+
+       // Delegate that will be invoked when query will fulfilled.
+       delegate (TransmissionLine line, Query answer)
+       {
+           receivedAnswer = answer;
+       });
+```
+Waiting until a server send answer to the client.
+```
+    while (receivedAnswer == null)
     {
-        await SendRegistrationCallback();
+        await Task.Delay(5);
     }
 ```
+Handling an answer message. 
+
+A first parameter shared via the query you can get using the `First.PropertyValueString` property. Use a `try catch` block to prevent exception in case if answer has no parameters or it not a string formatted.
 ```
-    #region Send registration query
-    // Method that build and send query with registration data to server.
-    async Task SendRegistrationCallback()
+    // Trying to get message
+    string message = null;
+    try { message = receivedAnswer.First.PropertyValueString; } catch { }
+
+    // If received error.
+    if (message != null)
     {
-        // bufer that would contain received answer from server.
-        UniformQueries.Query receivedAnswer = null;
-
-        try
+        if(message.StartsWith("error", StringComparison.OrdinalIgnoreCase))
         {
-            // Send query to server.
-            BaseClient.EnqueueDuplexQueryViaPP(
-                queriesChanelInstruction.routingIP,
-                queriesChanelInstruction.pipeName,
-                new UniformQueries.Query(
-                    // Enable encryption
-                    new UniformQueries.Query.EncryptionInfo(),
-
-                    // Add query stamp.
-                    new UniformQueries.QueryPart("token", queriesChanelInstruction.GuestToken),
-                    new UniformQueries.QueryPart("guid", "logScr_RegReq"),
-
-                    // Add core data.
-                    new UniformQueries.QueryPart("new"),
-                    new UniformQueries.QueryPart("user"),
-                    new UniformQueries.QueryPart("login", logonScreen.registrationPanel.Login),
-                    new UniformQueries.QueryPart("password", logonScreen.registrationPanel.Password),
-
-                    // Add personal info.
-                    new UniformQueries.QueryPart("fn", logonScreen.registrationPanel.FirstName),
-                    new UniformQueries.QueryPart("ln", logonScreen.registrationPanel.LastName),
-
-                    // Add device stamp.
-                    new UniformQueries.QueryPart("os", Environment.OSVersion.VersionString),
-                    new UniformQueries.QueryPart("mac", PipesProvider.Networking.Info.MacAdsress),
-                    new UniformQueries.QueryPart("stamp", DateTime.Now.ToBinary().ToString())
-                ),
-                delegate (TransmissionLine line, UniformQueries.Query answer)
-                {
-                    receivedAnswer = answer;
-                });
+            // Handle error message.
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message);
-        }
-```
-Waiting till a server answer
-```
-        // Waiting for server answer.
-        while (receivedAnswer == null)
-        {
-            await Task.Delay(5);
-        }
-```
-Handling an answer.
-```
-        #region Log error
-        // Check if error received.
-        string errorMessage = null;
-        try { errorMessage = receivedAnswer.First.PropertyValueString; } catch { }
-
-        // If received error.
-        if (errorMessage != null &&
-            errorMessage.StartsWith("error", StringComparison.OrdinalIgnoreCase))
-        {
-            int messageStartIndex = errorMessage.IndexOf(':');
-            if (messageStartIndex != -1 && errorMessage.Length > messageStartIndex + 1)
-            {
-                logonScreen.registrationPanel.ErrorMessage = errorMessage.Substring(messageStartIndex + 1);
-            }
-            else
-            {
-                logonScreen.registrationPanel.ErrorMessage = errorMessage;
-            }
-        }
-        #endregion
         else
         {
-            // Disable logon screen.
-            await DisableLogonScreenAsync();
-
-            // Applying received auth info like the target.
-            queriesChanelInstruction.LogonHandler.ServerAnswer = receivedAnswer;
-
-            // Impersionate like authorized user.
-            await ImpersonateUserAsync(queriesChanelInstruction.authLogin, queriesChanelInstruction);
+            // Logon success.
         }
+    }
 ```
 ```
-    } // Task close.
 } // Method close.
 ```
 
