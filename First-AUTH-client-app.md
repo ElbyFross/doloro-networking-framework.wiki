@@ -87,6 +87,7 @@ The following code provides a handler for registration query suitable for an our
 
 Read more about the [USER NEW](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-NEW) query form the **AuthorityController** addon.
 
+#### C# `SampleClient.cs`
 ```
 /// Handle registration process.
 private async void RegistationHandler(
@@ -225,7 +226,7 @@ The following code provides a simple methods for handliung logon process.
 
 Read more about the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON) query form the **AuthorityController** addon.
 
-#### C#
+#### C# `SampleClient.cs`
 ```
 /// Handle logon process.
 private async void LogonHandler(
@@ -320,7 +321,7 @@ Check if the authorization passed success.
     }
 ```
 
-## Stage 4.5: Summary of 1-3 stages
+# Summary
 ### Implemented API:
 
 | Method | Description |
