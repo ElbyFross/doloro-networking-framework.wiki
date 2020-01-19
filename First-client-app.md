@@ -97,13 +97,12 @@ private async void RegistationHandler(
 {
    // PREVALIDATE data here...
 ```
-Looking for sutable routing instruction among loaded routed tables.
+Looking for suitable routing instruction among loaded routed tables.
 Drops executing in case if routing instruction suitable for the query pattern not found.
 
-* The `USER NEW` query from the `AuthorityController` addon requires using an `AuthorizedInstruction`. Read more about [Routing instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions),
+* The `USER NEW` query from the `AuthorityController` addon requires using an `AuthorizedInstruction`. Read more about [Routing instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions).
 * We defining a query pattern the similar to a core part of our query. Not includes params' values.
 
-More about
 
 ```
     // Detecting routing instruction suitable for user's queries.
@@ -224,6 +223,8 @@ A first parameter shared via the query you can get using the `First.PropertyValu
 ## Stage 4: Logon handler
 The following code provides a simple methods for handliung logon process.
 
+Read more about the [USER LOGON](https://github.com/ElbyFross/doloro-networking-framework/wiki/USER-LOGON) query form the **AuthorityController** addon.
+
 #### C#
 ```
 /// Handle logon process.
@@ -231,6 +232,13 @@ private async void LogonHandler(
     string LOGIN, 
     string PASSWORD)
 {
+```
+Looking for suitable routing instruction among loaded routed tables.
+Drops executing in case if routing instruction suitable for the query pattern not found.
+
+* The `USER LOGON` query from the `AuthorityController` addon requires using an `AuthorizedInstruction`. Read more about [Routing instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions).
+
+```
     // Detecting routing instruction suitable for user's queries.
     BaseClient.routingTable.TryGetRoutingInstruction(
         new Query(
@@ -254,25 +262,28 @@ private async void LogonHandler(
     queriesChanelInstruction.authLogin = (string)logonScreen.logonPanel.Login.Clone();
     queriesChanelInstruction.authPassword = logonScreen.logonPanel.Password;
 ```
+Requesting logon for the instruction. Subscribing at the task finish event.
 ```
     // Request logon
-    queriesChanelInstruction.TryToLogonAsync(null, AuthorityController.Session.Current.TerminationTokenSource.Token);
+    queriesChanelInstruction.TryToLogonAsync(null, 
+        AuthorityController.Session.Current.TerminationTokenSource.Token);
+
     queriesChanelInstruction.LogonHandler.ProcessingFinished += LogonFinishedCallback;
 ```
+Declaring markers for thread and state control.
 ```
     bool answerReceived = false;
-    bool logonResult = false;
     object sharedMessage = null;
 ```
+
+Define a  callback that will be called when the server returns an answer.
 ```
-    // A callback that will be called when the server returns an answer.
     void LogonFinishedCallback(Executable.QueryProcessor _, bool result, object message)
     {
         // Unsubscribe from events.
         queriesChanelInstruction.LogonHandler.ProcessingFinished -= LogonFinishedCallback;
 
         // Buferize result.
-        logonResult = result;
         sharedMessage = message;
 
         // Unlocking thread.
@@ -281,65 +292,32 @@ private async void LogonHandler(
     }
 ```
 
+Wait untill a server answer.
 ```
     // Waiting for a result for the async task.
     while (!answerReceived)
     {
         await Task.Delay(5);
-        //System.Threading.Thread.Sleep(5);
     }
 ```
 
+Clear the secret data from the instruction.
 ```           
-    // Clear data.
     queriesChanelInstruction.authPassword = null;
 ```
 
+Check if the authorization passed success.
 ```
-
     if (queriesChanelInstruction.IsFullAuthorized)
     {
+       // Client is authorized as user.
     }
     else
     {
+        // handler error message from the `stringMessage` field.
     }
 ```
-```          
-    // Operate shared message if exist.
-    if (sharedMessage != null)
-    {
-        #region Try to convert message to string
-        string stringMessage = null;
-        if (sharedMessage is UniformQueries.QueryPart messageQP)
-        {
-            stringMessage = messageQP.PropertyValueString;
-        }
-        else if(sharedMessage is string messageS)
-        {
-            stringMessage = messageS;
-        }
-        #endregion
-
-        #region Log message
-        if (!string.IsNullOrEmpty(stringMessage))
-        {
-            // If received error.
-            if (stringMessage.StartsWith("error", StringComparison.OrdinalIgnoreCase))
-            {
-                int messageStartIndex = stringMessage.IndexOf(':');
-                if (messageStartIndex != -1 && stringMessage.Length > messageStartIndex + 1)
-                {
-                    logonScreen.logonPanel.ErrorMessage = stringMessage.Substring(messageStartIndex + 1).Trim();
-                }
-                else
-                {
-                    logonScreen.logonPanel.ErrorMessage = stringMessage;
-                }
-            }
-        }
 ```
-```
-    } // Message handling close.
 } // Method close.
 ```
 
