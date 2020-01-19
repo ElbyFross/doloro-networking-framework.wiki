@@ -6,6 +6,11 @@ Purposes of a server app can be different and not set in stone. The **DNF** prov
 * The server must be derived from the [BaseServer](https://github.com/ElbyFross/doloro-networking-framework/wiki/BaseServer) or from inherited one.
 
 # API overview
+| Method | Description |
+| :---: | --- |
+| `SendAnswerViaPP` | Sends an answer to a client by using a query metadata to build a backward path. Using a `NamedPipe` for transmission.
+| `pipeName` | A name of the pipe that will be started int the default server loop implemented by the [ServerAPI](https://github.com/ElbyFross/doloro-networking-framework/wiki/ServerAPI). |
+| `securityLevel` | A security policy that will applied to the pipe during establishing a server thread.
 
 # Examples
 The **DNF** implements the several in-box servers:
