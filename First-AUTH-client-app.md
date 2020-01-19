@@ -375,7 +375,7 @@ public class UIHandler : SomeUIFramwork
 | :---: | --- |
 | `RegistationHandler` | Request creating of a new usere at authority server. * |
 | `LogonHandler` | Logon as existed user. * |
-| `SampleClient.Active` | Returns instiniated client copy. Create new one in case if not existed. |
+| `SampleClient.Active` | Returns instantiated client copy. Create new one in case if not existed. |
 
 Member market with a `*` focused to the [SessionProvider](https://github.com/ElbyFross/doloro-networking-framework/wiki/SessionProvider) or similar server based on features implemented by the **AuthorityConctoller** addon.
 
@@ -384,7 +384,7 @@ Member market with a `*` focused to the [SessionProvider](https://github.com/Elb
 - The client loading routing tables from the `APP FOLDER/plugins/` and `APP FOLDER/resources/routing/` directories.
 
 # Links
-### Project
+### Projects
 * [ExampleClient](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Examples/ExampleClient/Client.cs)
 * The [Datum Point](https://github.com/ElbyFross/datum-point/tree/master/Apps/Clients/DatumPoint) project (link to client's solution) powered by the **DNF**
 
@@ -392,3 +392,7 @@ Member market with a `*` focused to the [SessionProvider](https://github.com/Elb
 * [BaseClient](https://github.com/ElbyFross/doloro-networking-framework/wiki/BaseClient)
 * [TransmissionLine](https://github.com/ElbyFross/doloro-networking-framework/wiki/TransmissionLine)
 * [RoutingTable](https://github.com/ElbyFross/doloro-networking-framework/wiki/RoutingTable)
+
+### See also
+* [First client app](https://github.com/ElbyFross/doloro-networking-framework/wiki/First-client-app)
+* [First server app](https://github.com/ElbyFross/doloro-networking-framework/wiki/First-server-app)
