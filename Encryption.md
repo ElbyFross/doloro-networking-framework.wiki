@@ -1,5 +1,6 @@
 # Remarks
 
+* All operator should be located at the `PipesProvider.Security.Encryption.Operators` namespace.
 * For success transmission every link in a network chain must supports the same `IEnryptionOperator` that used during query encryption. 
 * A client must add `pk` property to the query that contains a client's asymmetric public key. Only in that case server will be able to encrypt an answer. In other case answer will sent back without content encryption.
 
@@ -16,17 +17,60 @@ Operators can be two types that defines the using model and algorithm group.
 # In-box encryption operators
 The **DNF** has several implemented algorithms shared with a package.
 
-| Class | Algorithm | Type | Namespace | Source |
-| :---: | :---: | :---: | :---: | :---: | 
-| `AESEncriptionOperator` | [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) | Symmetric | `PipesProvider.Security.Encryption.Operators` | [link](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Core/PipesProvider/Security/Encryption/Operators/AESEncryptionOperator.cs) | 
-| `RSAEncriptionOperator` | [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) | Asymmetric | `PipesProvider.Security.Encryption.Operators` | [link](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Core/PipesProvider/Security/Encryption/Operators/RSAEncryptionOperator.cs) | 
+| Class | Algorithm | Type | Source |
+| :---: | :---: | :---: | :---: | 
+| `AESEncriptionOperator` | [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) | Symmetric | [link](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Core/PipesProvider/Security/Encryption/Operators/AESEncryptionOperator.cs) | 
+| `RSAEncriptionOperator` | [RSA](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) | Asymmetric | [link](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Core/PipesProvider/Security/Encryption/Operators/RSAEncryptionOperator.cs) | 
 
 # Encryption configuration
+For establishing an encrypted transmission between server and clients apps at the both sides must be correctly configured.
+
 ## Client side
+At the client side encryption defining via the [routing tables'](https://github.com/ElbyFross/doloro-networking-framework/wiki/RoutingTable) instructions. Each instuction impersonates a connection between client and server, and contains a data about public asymmetric key received from the server. **See also:** [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions).
+
+### Routing table configuration
+In the routing table you must define what encryption operators will be used at the both side.
+
+#### XML
+```
+<RoutingTable xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <intructions>
+    <Instruction xsi:type="RelayInstruction">
+```
+```
+      OTHER CONFIRS HERE...
+```
+```
+      <encryption>true</encryption>
+      <asEncMarker>rsa</asEncMarker>
+      <sEncMarker>aes</sEncMarker>
+    </Instruction>
+  </intructions>
+</RoutingTable>
+```
+
+In that example `rsa` defined as an **asymmetric** encryption operator at the `asEncMarker` member.
+The `aes` defined as an **symmetric** encryption operator at the `sEncMarker` member.
+
+### Self public key configuration
+For receiving encrypted answers from the server a client app must share a public key with a query in the `pk` property.
+
+#### C#
+```
+new Query(
+   new QueryPart("pk", ENCRYPTION_OPERATOR.SharableData),
+   // Your query parts here.
+   );
+```
+* Where the `ENCRYPTION_OPERATOR` is the target encryption operator.
 
 ## Server side
 
 
 # Links
-### Related pages
+### See also
 * [Custom transmission encryptor](https://github.com/ElbyFross/doloro-networking-framework/wiki/Custom-transmission-encryptor)
+
+### Related pages
+* [Routing tables](https://github.com/ElbyFross/doloro-networking-framework/wiki/RoutingTable)
+* [Instructions](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions)
