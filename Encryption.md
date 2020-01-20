@@ -37,9 +37,7 @@ In the routing table you must define what encryption operators will be used at t
   <intructions>
     <Instruction xsi:type="RelayInstruction">
 ```
-```
-      OTHER CONFIRS HERE...
-```
+Here must be other properties of the `Instruction`. Skipped because it not important in that tutorial.
 ```
       <encryption>true</encryption>
       <asEncMarker>rsa</asEncMarker>
@@ -62,7 +60,7 @@ new Query(
    // Your query parts here.
    );
 ```
-* Where the `ENCRYPTION_OPERATOR` is the target encryption operator.
+* Where the `ENCRYPTION_OPERATOR` is the target **asymmetric** encryption operator.
 
 ## Server side
 
