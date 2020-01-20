@@ -4,7 +4,7 @@ An `IQueryHandler` that ends up the session of a token that impersonates some us
 * Located at the `AuthorityController.Queries` namespace into the `USER_LOGOFF` class.
 * Not finalises other tokens provided for that user that allows to logoff by a single device and left other sessions opened.
 
-## Qyery's parts
+## Query's parts
 The query must contains all the listed parameters.
 
 | Keyword | Description |
