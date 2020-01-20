@@ -62,6 +62,8 @@ new Query(
 ```
 * Where the `ENCRYPTION_OPERATOR` is the target **asymmetric** encryption operator.
 
+> Note that default handler for an out transmission not requires manual defining of the `pk` property. It will be added automatically before sending a query to the server.
+
 ## Server side
 
 
