@@ -5,7 +5,7 @@ An `IQueryHandler` that logons by user's entry params.
 * Looks for a profile in a local file system via the `API.LocalUsers`.
 * Looks for a profile on an **SQL** server in case if `UniformDataOperator.Sql.SqlOperatorHandler.Active` isn't null.
 
-## Qyery's parts
+## Query's parts
 The query must contains all the listed parameters.
 
 | Keyword | Description |
