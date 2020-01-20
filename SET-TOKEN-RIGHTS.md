@@ -9,7 +9,7 @@ By default requires following rights from a requester:
 
 Demanded rights could be modified via the [Config](https://github.com/ElbyFross/doloro-networking-framework/wiki/AC-Config) by change the `QUERY_SetTokenRights_RIGHTS`'s value.
 
-## Qyery's parts
+## Query's parts
 The query must contains all the listed parameters.
 
 | Keyword | Description |
