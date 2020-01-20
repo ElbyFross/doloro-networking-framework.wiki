@@ -5,7 +5,7 @@ An `IQueryHandler` that creates a new user.
 * Stores the profile in a local file system via the `API.LocalUsers`.
 * Stores the profile on an **SQL** server in case if `UniformDataOperator.Sql.SqlOperatorHandler.Active` isn't null.
 
-## Qyery's parts
+## Query's parts
 The query must contains all the listed parameters.
 
 | Keyword | Description |
