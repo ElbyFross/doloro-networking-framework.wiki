@@ -17,7 +17,7 @@ Look at the alreade implemeted operators: [RSA](https://github.com/ElbyFross/dol
 ### Symmetric encription
 Symmetric encryption operator using during encryption of binary content of queries.
 
-Define the same value as in the `DecryptionMarker` property of your `IEncriptionOperator` at the `EncryptionInfo.contentEncytpionOperatorCode` field during creation of a `Query` instance.
+Define the same value as in the `Code` property of your `IEncriptionOperator` at the `EncryptionInfo.contentEncytpionOperatorCode` field during creation of a `Query` instance.
 
 **Example:** `new Query.EncryptionInfo(){contentEncytpionOperatorCode = "aes"}` will define that the query must be encrypted with the `AESEncryptionOperator`.
 
