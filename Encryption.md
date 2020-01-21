@@ -65,7 +65,18 @@ new Query(
 > Note that default handler for an out transmission not requires manual defining of the `pk` property. It will be added automatically before sending a query to the server.
 
 ## Server side
+The server can support only single active **asymmetric** encription operator. 
+* Current active asymmetric operator can be accessed by using the `PipesProvider.Security.Encryption.EnctyptionOperatorsHandler.AsymmetricEO` property.
+* By default using the `RSAEncryptionOperator`.
 
+### App configuration
+You can force using a custom operator by defining at the app arguments a `aeo=OPERATOR_CODE` argument, where `OPERATOR_CODE` is a value that defines by an operator's `Code` property.
+
+**Example:** The following code defines that server will use `RSAEncriptionOperator` during asymmetric operations. `SERVER_APP_PATH\SessionProvider.exe aeo=rsa`.
+* Where the `SERVER_APP_PATH` is a full path to the server app.
+
+### In-app configuration
+The second way it's manual definition of the operator at the `PipesProvider.Security.Encryption.EnctyptionOperatorsHandler.AsymmetricEO` property.
 
 # Links
 ### See also
