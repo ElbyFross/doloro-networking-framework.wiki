@@ -1,8 +1,8 @@
 # Remarks
 
-* All operator should be located at the `PipesProvider.Security.Encryption.Operators` namespace.
+* All encryption operators should be located at the `PipesProvider.Security.Encryption.Operators` namespace.
 * For success transmission every link in a network chain must supports the same `IEnryptionOperator` that used during query encryption. 
-* A client must add `pk` property to the query that contains a client's asymmetric public key. Only in that case server will be able to encrypt an answer. In other case answer will sent back without content encryption.
+* A client must add `pk` property to the query that contains a client's asymmetric public key. Only in that case server will be able to encrypt an answer. In other case answer will sent back without content encryption. 
 
 # IEnryptionOperator
 An interface that implements API for handling encryption algorithms and integration them to the **DNF** ecosystem.
