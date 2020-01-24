@@ -40,3 +40,13 @@
 - Connection to server not established or server not exist.
 
 You can interrupt the query execution by setting `true` to the `TransmissionLine.Interrupted` property. At the next client loop step handler will terminated. Before that you could consider to re enqueue the query using the line like `line.EnqueueQuery(line.LastQuery);`.
+
+***
+#### Q: I am using an encrypted transmission but I need to send a query to the server without encryption. How I can do that?
+**A:** Just create a query by the way `new Query(false, .. YOUR QUERY PARTS...)`. With first `false` parameter you disabling encryption of that query.
+
+If you want to force sending not encrypted answers from server from some [IQueryHandler](https://github.com/ElbyFross/doloro-networking-framework/wiki/IQueryHandler) then just take care about removing the `pk` parameter from the encry query before opennig a backward transmission.
+
+***
+#### Q: My server must handle some specific query. How to implement it?
+**A:** Queries handling at the server side implementing by using the [IQueryHandler](https://github.com/ElbyFross/doloro-networking-framework/wiki/IQueryHandler).
