@@ -20,7 +20,7 @@ Query query = new Query(
 ```
 * Where `param1`, `param2`, `param3` is a names of the query params.
 * The `param2` has no value.
-* The `true` param enabling encryption in case if possible and allowed by the routing instruction.
+* The `true` param enabling encryption in case if possible and allowed by the routing instruction. The `false` value will force disabling of encryption for the query no matter if it configurated for the line. That's an optional parameter.
 
 ## String query
 The following example shows a string-like query.
