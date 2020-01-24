@@ -68,6 +68,7 @@ new Query(
 The server can support only single active **asymmetric** encription operator. 
 * Current active asymmetric operator can be accessed by using the `PipesProvider.Security.Encryption.EnctyptionOperatorsHandler.AsymmetricEO` property.
 * By default using the `RSAEncryptionOperator`.
+* A symmetric encryption operator that will used for contect encryption defines by received `Query` instance with a `RECEIVED_QUERY.EncryptionMeta.contentEncrytpionOperatorCode` field's value.
 
 ### App configuration
 You can force using a custom operator by defining at the app arguments a `aeo=OPERATOR_CODE` argument, where `OPERATOR_CODE` is a value that defines by an operator's `Code` property.
