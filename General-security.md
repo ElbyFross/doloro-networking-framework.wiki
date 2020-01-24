@@ -13,6 +13,8 @@ A metadata container that stores a data demands for logon process at a remote de
 
 Impersonation of some user (at least guest) demands for an any operation on a remote device.
 
+In case if user name is empty or null, or LogonCongig instance not exist at all then the connection will impersonated as **Anonymous** (*SID NULL*).
+
 Look to the `ThreadLoop` method at the `TransmissionLine` as an example of the code that use impersonated token. The source is [here](https://github.com/ElbyFross/doloro-networking-framework/blob/master/Core/PipesProvider/Client/TransmissionLine.cs).
 
 ## SecurityLevel
@@ -35,6 +37,8 @@ Can be converted to a bunch of pipe's rules via the `GetRulesForLevels` method.
     * A pipe will controlled only by a server application and system. Any external connection will be blocked.
 
 ## LSA modification
+**EXPEREMENTAL** - *Can be not enough effective*. Recommended manual configuration of system rules, security policy, ports access rules.
+
 By default **Local Security Authority** policy at a **WINNT** systems not allows anonymous connections to the device.
 The **DNF** implements an API that simplifies a device configuration.
 
