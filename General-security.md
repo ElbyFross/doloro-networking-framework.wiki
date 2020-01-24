@@ -37,7 +37,7 @@ Can be converted to a bunch of pipe's rules via the `GetRulesForLevels` method.
     * A pipe will controlled only by a server application and system. Any external connection will be blocked.
 
 ## LSA modification
-**EXPEREMENTAL** - *Can be not enough effective*. Recommended manual configuration of system rules, security policy, ports access rules.
+>**EXPEREMENTAL** - *Can be not enough effective*. Recommended manual configuration of system rules, security policy, ports access rules.
 
 By default **Local Security Authority** policy at a **WINNT** systems not allows anonymous connections to the device.
 The **DNF** implements an API that simplifies a device configuration.
