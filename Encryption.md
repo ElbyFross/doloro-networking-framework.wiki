@@ -78,6 +78,32 @@ You can force using a custom operator by defining at the app arguments a `aeo=OP
 ### In-app configuration
 The second way it's manual definition of the operator at the `PipesProvider.Security.Encryption.EnctyptionOperatorsHandler.AsymmetricEO` property.
 
+# Encryption logic chain
+The following article considers the logical chain for encryption with in-box handlers on example of duplex (*client->server->client*) query.
+
+1. **Client:** Query building.
+2. **Client:** Openning transmission line to a server. Openning a line for delayed answer.
+3. **Client:** Query enqueue to the line handler.
+4. **Client:** Waiting connection.
+5. **Server:** Client connected.
+6. **Client:** `HandlerOutputTransmisssionAsync` executing.
+7. **Client:** Line configuration for certain query.
+8. **Client:** Query encryption in case if requested by the `Query` and routing [instruction]() params. Adding `pk` parameter in case if not added yet.
+9. **Client:** Waiting for stream reader form the server side.
+10. **Server:** Executing `ClientToServer` DNS handler.
+11. **Server:** Receiving the query from client.
+12. **Server:** Query execution.
+13. **Server:** Requesting answewr send via the `SendAnswerViaPP` API method.
+14. **Server:** Encryption
+    1. Looking at public key shared with the query. 
+    2. Trying to apply it to the copy of local `EncryptionAO`. 
+    3. Encrypts query's content with a symmetric operator instantiated with a `contentEncrytpionOperatorCode` from the query's `EncryptionInfo`.
+    4. Encrypting the symmetric operator's key with a client's public assymetric key and put the result to a `query.EncryptionMeta.encryptedSymmetricKey` field.
+15. **Server:** Opening transmission line with to client. Sending answer in `Query` format as soon as connected.
+16. **Client:** Receiving the answer query in binary format.
+17. **Client:** Decrypting the query with a local asymmetric encryption operator.
+18. **Client:** Handling the answer.
+
 # Links
 ### See also
 * [Custom transmission encryptor](https://github.com/ElbyFross/doloro-networking-framework/wiki/Custom-transmission-encryptor)
