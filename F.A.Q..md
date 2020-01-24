@@ -1,8 +1,8 @@
 ***
 
 #### Q: Can't connect remote computer.
-**A:** Be sure that computer has:
-- a port **445** is oppened.
+**A:** Be sure that server has:
+- oppened **445** port.
 - **LSA** policy allows network access.
 - security rules allows **anonymous access** in case of logon without defined [LogonConfig](https://github.com/ElbyFross/doloro-networking-framework/wiki/Instructions#logon-config) params. In that case app will impersonated as anonymous identity (SID NULL)
 - in case of connection as guest be sure that **Guest user enabled** in the **LSA** and user's rights **not restrict** remote logon as guest (*restricted by default*).
