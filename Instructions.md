@@ -31,9 +31,9 @@ Read more about **LSA** management into the [General security](https://github.co
 The following article provides that description for all implemented Instruction-like structures included to the package.
 
 ## Instruction
-The base struct that implements the common API for instruction management. Any other instructions inherited from that type.
+The base struct that implements the common API for instructions management. Any other instructions inherited from that type.
 
-* Has the `AsymmetricEncryptionOperator` field with an `EncryptionOperator` that provides save exchanging of the small secure data. In common cases using for encrypting of symmetric keys into a query.
+* Has the `AsymmetricEncryptionOperator` field with an `EncryptionOperator` that provides safe exchanging of the small secure data. In common cases using for encrypting of symmetric keys into a query.
 * By default the `AsymmetricEncryptionOperator` is an instance of the `RSAEncryptionOperator`.
 * `AsymmetricEncryptionOperator` must be the same type as an operator started on the binded server.
 
