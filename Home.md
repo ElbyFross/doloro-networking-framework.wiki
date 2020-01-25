@@ -1,7 +1,7 @@
 # Getting started
-For strat your work with the **DNF** just download the last available release by following [link](https://github.com/ElbyFross/doloro-networking-framework/releases). 
+For strat your work with the **DNF** just download the last available release by following [link](https://github.com/ElbyFross/doloro-networking-framework/releases). Build the source or unpack build libs.
 
-Would be useful to read articles provided at the Wiki to understanding of the framework logic.
+Would be useful to read articles provided at the **Wiki** to understanding of the framework logic.
 
 ## Import
 Add a refereces to a following dlls in yout project:
