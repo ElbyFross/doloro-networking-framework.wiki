@@ -1,0 +1,3 @@
+* **Donate:** [Why support the initiative?](https://github.com/ElbyFross/doloro-networking-framework/wiki/Support-of-the-initiative) **|** [**Patreon**]()
+* **Contacts:** [LinkedIn](https://www.linkedin.com/in/podshyvalov/)
+* **See also:** [WPF Handler](https://github.com/ElbyFross/wpf-handler/wiki) **|** [Uniform Data Operator](https://github.com/ElbyFross/uniform-data-operator) **|** [Datum Point](https://github.com/ElbyFross/datum-point)
