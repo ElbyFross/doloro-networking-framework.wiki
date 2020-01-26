@@ -43,7 +43,7 @@ Still the project has other expenditures:
 | Expenditure | Reasone |
 | :--- | :--- |
 | Taxes | A legal entity that I am using for withdraw money has at least about **60 USD** of taxes per month not depending if it has a profit or not. |
-| Bookkeeping services | I has not a time on carrying bookkeeping task by myself, so I am using an outsource agency services. It cost at least **40 USD** per month. |
+| Bookkeeping services | I has not a time on carrying bookkeeping tasks by myself, so I am using an outsource agency services. It cost at least **40 USD** per month. |
 | Rent | A legal entity at Ukraine must be bound to some physical address. Those are very unstable expenses because strongly depend from the scale of the team. But the minimum price is a **150 USD** per month. | 
 | Domain | Not required at the moment but will be cool to add a hub with tutorials, multi-language documentation, in-box packages catalog. |
 | Hosting | Not exists at the moment. |
@@ -58,7 +58,7 @@ Still the project has other expenditures:
 ***
 
 ## What if the project will stay unprofitable?
-It will be closed as not relevant. I has a lot of other products that's expenses must be covered. I can't fund by myself an each initiative.
+It will be closed as not relevant. I has a lot of other products which expenses must be covered. I can't fund by myself an each initiative.
 
 In case if product still covers a minimum required expenses then it will stay available, but the development will provided by willed contributors and by me when I will has a free time.
 
@@ -68,14 +68,14 @@ In case if product still covers a minimum required expenses then it will stay av
 | Optimization | The **DNF** is a young framwork so it still has a modules that already work but still could work faster. 
 | Alternative network transmission providers | Currently the framework supports networking only through the .Net **named pipes**. For improvement of flexibility will be good to add some other ways to transmit data across a local network.
 | Supporting of transmission across Internet | The architecture of the **DNF** enough flexible and there is nothing to prevent implementation of transmission across internet. | 
-| New encryption operators | Currently **DNF** has only providers for **RSA** and **AES** encryption. In future planned to add alternative options. |
+| New encryption operators | Currently **DNF** has only operators for **RSA** and **AES** encryption. In future planned to add alternative options. |
 
 ## What will be done in case of success and stable funding?
 This list in not a public offer and can be changed relative to the future goals of the initiative.
 
 | Goal | Reasone |
 | --- | --- |
-| Hiring a technical writer | During the development was spent about 60 hours on creating Wiki and providing a good enough in-source documentation. All the that high-cost engineering time could spent on developing new features and improvement of existing one. |
+| Hiring a technical writer | During the development was spent about 60 hours on creating Wiki and providing a good enough in-source documentation. All that high-cost engineering time could spent on developing new features and improvement of existing one. Moreover a good writer will make it better then I'll do. |
 | Building a content hub | GitHub is awesome place but still not enough flexible for providing all content ecosystem for the framework. Will be much better to create a portal that has an interactive handbook, list of tutorials, multi-language documentation, addons marketplace/catalog. |
 | Hiring engineer for examples development | The good examples and tutorials is a better way to ramp up to the new framework. But that's not too complex engineering task. So it's not optimal to spend a core engineers' time on it. |
-| Establishing fundation | The current legal entity that using for money withdrawing has a taxes and that can lead to losing of significant amount of funds in case of product popularity. **Establishment cost:** About 800 USD + 1000 USD as deposit for foundation liquidation in case of popularity decrease. |
+| Establishing fundation | The current legal entity that using for money withdrawing has a taxes and that can lead to losing of significant amount of funds in case of product popularity. The best solution is establishment of a nonprofit foundation. **Establishment cost:** About 800 USD + 1000 USD as deposit for foundation liquidation in case of popularity decrease. |
