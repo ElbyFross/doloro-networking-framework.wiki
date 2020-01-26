@@ -1,8 +1,9 @@
-# Thank you!
+# Nice to meet you!
 Hi, I am [Volodymyr Podshyvalov](https://www.linkedin.com/in/podshyvalov/), the lead developer of the **DNF** framework. 
 I am really glad to see you considering about contribution! 
 
-If any of the following options is not suitable for you please don't hesitate to contact by via my [LinkedIn](https://www.linkedin.com/in/podshyvalov/). 
+In that article I'll try to explain product expenses and the ways available for contribution.
+If the following options is not suitable for you please don't hesitate to contact me via [LinkedIn](https://www.linkedin.com/in/podshyvalov/). 
 
 > Note that a part of expenses declared at the following article crossing with support requirements of my other open source products because them managing through the same legal entity.
 
@@ -49,23 +50,33 @@ Still the project has other expenditures:
 | Bank services | A bank caring the legal entity has a minimum monthly payment in **10 USD**. Also normally every transfer from US companies cost me about **10 USD**. |
 | Amortization | Devices using in development losing condition every month. Current expenses on hardware is about **110 USD** per month. (*Common cost is about 3960 USD divided at 3 years of using.*) |
 
-### **The common montly expences before saleries:** ~400 USD (~380 USD + ~20 USD at profit taxes).
+***
+### Monthly maintenance cost:
+> NOT INCLUDING WAGES
+* ~380 USD of common expenses.
+* ~20 USD at profit taxes.
+# 400 USD 
+***
 
-# What if the project will stay unprofitable?
+## What if the project will stay unprofitable?
 It will be closed as not relevant. I has a lot of other products that's expenses must be covered. I can't fund by myself an each initiative.
 
 In case if product still covers a minimum required expenses then it will stay available, but the development will provided by willed contributors and by me when I will has a free time.
 
-# What a features you have plan to add?
+## What a features/improvements you have plan to add?
+| Feature / Improvement | Reasone | 
+| --- | --- |
+| Optimization | The **DNF** is a young framwork so it still has a modules that already work but still could work faster. 
+| Alternative network transmission providers | Currently the framework supports networking only through the .Net **named pipes**. For improvement of flexibility will be good to add some other ways to transmit data across a local network.
+| Supporting of transmission across Internet | The architecture of the **DNF** enough flexible and there is nothing to prevent implementation of transmission across internet. | 
+| New encryption operators | Currently **DNF** has only providers for **RSA** and **AES** encryption. In future planned to add alternative options. |
 
-# What will be done in case of success and stable funding?
+## What will be done in case of success and stable funding?
 This list in not a public offer and can be changed relative to the future goals of the initiative.
 
 | Goal | Reasone |
 | --- | --- |
-| Hiring a technical writer | |
-| Building a content hub | |
-| Hiring engineer for examples development | |
+| Hiring a technical writer | During the development was spent about 60 hours on creating Wiki and providing a good enough in-source documentation. All the that high-cost engineering time could spent on developing new features and improvement of existing one. |
+| Building a content hub | GitHub is awesome place but still not enough flexible for providing all content ecosystem for the framework. Will be much better to create a portal that has an interactive handbook, list of tutorials, multi-language documentation, addons marketplace/catalog. |
+| Hiring engineer for examples development | The good examples and tutorials is a better way to ramp up to the new framework. But that's not too complex engineering task. So it's not optimal to spend a core engineers' time on it. |
 | Establishing fundation | The current legal entity that using for money withdrawing has a taxes and that can lead to losing of significant amount of funds in case of product popularity. **Establishment cost:** About 800 USD + 1000 USD as deposit for foundation liquidation in case of popularity decrease. |
-
-Author: [Volodymyr Podshyvalov](https://www.linkedin.com/in/podshyvalov/)
