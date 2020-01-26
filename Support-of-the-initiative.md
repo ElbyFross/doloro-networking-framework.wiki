@@ -50,12 +50,11 @@ Still the project has other expenditures:
 | Bank services | A bank caring the legal entity has a minimum monthly payment in **10 USD**. Also normally every transfer from US companies cost me about **10 USD**. |
 | Amortization | Devices using in development losing condition every month. Current expenses on hardware is about **110 USD** per month. (*Common cost is about 3960 USD divided at 3 years of using.*) |
 
-***
 ### Monthly maintenance cost:
 > NOT INCLUDING WAGES
 * ~380 USD of common expenses.
 * ~20 USD at profit taxes.
-# 400 USD 
+# Summary: 400 USD 
 ***
 
 ## What if the project will stay unprofitable?
