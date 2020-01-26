@@ -1,3 +1,11 @@
+# Thank you!
+Hi, I am [Volodymyr Podshyvalov](https://www.linkedin.com/in/podshyvalov/), the lead developer of the **DNF** framework. 
+I am really glad to see you considering about contribution! 
+
+If any of the following options is not suitable for you please don't hesitate to contact by via my [LinkedIn](https://www.linkedin.com/in/podshyvalov/). 
+
+> Note that a part of expenses declared at the following article crossing with support requirements of my other open source products because them managing through the same legal entity.
+
 # Non financial contribution
 The project requires not only financial and engineers contribution. There is a lot of task that can't be fullfiled by a small team.
 
@@ -23,9 +31,41 @@ Most of us has no a time to make a source contribution, but still have a few coi
 ## Is my few dollars will be helpful?
 Event if your donate not seems like something big be sure it's not like that for real.
 * It motivates to work.
-* It shows to big corporate sponsors that the product interested to community.
+* It shows to big corporate sponsors that the product is interested to community.
 * You reveal to other members the idea of the project supporting.
 
 ## How will be spent my money?
+Most of peoples visiting GitHub is engineers so I'm sure you understand a cost of services and know that the biggest amount of expenses is a **compensation for engineering time**. 
+
+Still the project has other expenditures:
+
+| Expenditure | Reasone |
+| :--- | :--- |
+| Taxes | A legal entity that I am using for withdraw money has at least about **60 USD** of taxes per month not depend if it has a profit or not. |
+| Bookkeeping services | I has not a time on carrying bookkeeping task by myself, so I am using an outsource agency services. It cost at least **40 USD** per month. |
+| Rent | A legal entity at Ukraine must be bound to some physical address. Those are very unstable expenses because strongly depend from the scale of the team. But the minimum price is a **150 USD** per month. | 
+| Domain | Not required at the moment but will be cool to add a hub with tutorials, multi-language documentation, in-box packages catalog. |
+| Hosting | Not exists at the moment. |
+| Bank services | A bank caring the legal entity has a minimum monthly payment in **10 USD**. Also normally every transfer from US companies cost me about **10 USD**. |
+| Amortization | Devices using in development losing condition every month. Current expenses on hardware is about **110 USD** per month. (*Common cost is about 3960 USD divided at 3 years of using.*) |
+
+### **The common montly expences before saleries:** ~400 USD (~380 USD + ~20 USD at profit taxes).
+
+# What if the project will stay unprofitable?
+It will be closed as not relevant. I has a lot of other products that's expenses must be covered. I can't fund by myself an each initiative.
+
+In case if product still covers a minimum required expenses then it will stay available, but the development will provided by willed contributors and by me when I will has a free time.
 
 # What a features you have plan to add?
+
+# What will be done in case of success and stable funding?
+This list in not a public offer and can be changed relative to the future goals of the initiative.
+
+| Goal | Reasone |
+| --- | --- |
+| Hiring a technical writer | |
+| Building a content hub | |
+| Hiring engineer for examples development | |
+| Establishing fundation | The current legal entity that using for money withdrawing has a taxes and that can lead to losing of significant amount of funds in case of product popularity. **Establishment cost:** About 800 USD + 1000 USD as deposit for foundation liquidation in case of popularity decrease. |
+
+Author: [Volodymyr Podshyvalov](https://www.linkedin.com/in/podshyvalov/)
