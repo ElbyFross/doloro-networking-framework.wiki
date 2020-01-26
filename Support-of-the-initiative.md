@@ -42,7 +42,7 @@ Still the project has other expenditures:
 
 | Expenditure | Reasone |
 | :--- | :--- |
-| Taxes | A legal entity that I am using for withdraw money has at least about **60 USD** of taxes per month not depend if it has a profit or not. |
+| Taxes | A legal entity that I am using for withdraw money has at least about **60 USD** of taxes per month not depending if it has a profit or not. |
 | Bookkeeping services | I has not a time on carrying bookkeeping task by myself, so I am using an outsource agency services. It cost at least **40 USD** per month. |
 | Rent | A legal entity at Ukraine must be bound to some physical address. Those are very unstable expenses because strongly depend from the scale of the team. But the minimum price is a **150 USD** per month. | 
 | Domain | Not required at the moment but will be cool to add a hub with tutorials, multi-language documentation, in-box packages catalog. |
